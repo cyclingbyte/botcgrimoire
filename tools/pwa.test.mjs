@@ -180,8 +180,8 @@ test('exported HTML exposes every language\'s Home to search and excludes workin
   assert.deepEqual([thumbnail.width, thumbnail.height], [1200, 1200])
 })
 
-test('font preloads name the exported files their font faces load, as the host spells them', async () => {
-  // The host redirects any other spelling, which costs every font a round trip.
+test('font preloads name the exported files their font faces load, spelled one way', async () => {
+  // A host may redirect any other spelling, which costs every font a round trip.
   const canonical = (url) => url.split('/').map((part) => encodeURIComponent(decodeURIComponent(part))).join('/')
   let pages = 0
   for (const file of await readdir(root, { recursive: true })) {
@@ -242,13 +242,13 @@ test('unknown offline routes keep their 404 status instead of serving the homepa
   assert.equal(await response.text(), 'not found')
 })
 
-test('the site\'s API and the host\'s own paths always reach the network, online or not', async () => {
+test('the site\'s API always reaches the network, online or not', async () => {
   const files = new Map([['/index.html', 'homepage'], ['/404.html', 'not found']])
   const w = worker({ source: build('api', files), files })
   await w.dispatch('install')
   for (const offline of [false, true]) {
     if (offline) w.goOffline()
-    assert.equal(await w.navigate('/cdn-cgi/trace'), undefined)
+    assert.equal(await w.navigate('/api/health'), undefined)
     for (const path of ['/api/scripts/ABCDEFGH', '/api/town/ABCDEF']) {
       assert.equal(await w.dispatch('fetch', { request: { url: origin + path, method: 'GET', mode: 'cors' } }), undefined)
     }

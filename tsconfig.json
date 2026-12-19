@@ -9,5 +9,5 @@
     "types": ["react", "vitest/globals"]
   },
   "include": ["src", "tools", "vitest.config.mts"],
-  "exclude": ["node_modules", "dist", "worker"]
+  "exclude": ["node_modules", "dist", "server"]
 }

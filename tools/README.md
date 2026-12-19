@@ -18,7 +18,7 @@ Node scripts, run from the repository root by hand or through `package.json`. Ea
 - [build-pwa.mjs](build-pwa.mjs): the last step of `npm run build`. Hashes the export and writes its
   offline service worker from [service-worker.js](service-worker.js).
 - [asset-paths.js](asset-paths.js): the Metro asset plugin in `metro.config.js`. It drops the `@` of
-  scoped packages from exported asset folders, which the host would redirect.
+  scoped packages from exported asset folders, which a host might redirect.
 - [check-links.mjs](check-links.mjs): part of `npm run check`. Fails when a relative Markdown link
   names a missing file or heading.
 - [pwa.test.mjs](pwa.test.mjs): `npm run test:pwa`, after a build. Checks the export's metadata and

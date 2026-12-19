@@ -12,14 +12,15 @@ the reference for those.
 | [App](app.md) | What the Storyteller can do, screen by screen, and offline use | A feature |
 | [UI](ui.md) | Art direction, layout, controls, motion and focus | How something looks or responds |
 | [Assets](../assets/README.md) | Sources, credits, icon builds and board captures | The artwork, README cover or site previews |
-| [CI](ci.md) | The checks, what they miss, and the deploy | The checks or the workflow |
+| [CI](ci.md) | The checks, what they miss, and how the site is served | The checks, the workflow or `server/` |
 
 ## Source folders
 
 Imports flow downward: routes in `app/`, screens in `features/`, shared pieces in `ui/`, saved
 games in `store/`, the board reducer in `engine/`, and static data in `content/`. Not every
 downward import is allowed: [App](app.md#layers) has the exact rules, which `eslint.config.js`
-checks. [tools/README.md](../tools/README.md) lists the scripts in `tools/`.
+checks. Beside `src/`, `server/` serves the site and relays the shared town, and imports only the
+pure protocol files from `store/`. [tools/README.md](../tools/README.md) lists the scripts in `tools/`.
 
 ## Keeping the docs useful
 

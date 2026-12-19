@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url))
-// The host cannot serve a file name holding `[` or `+`: it redirects to the percent-encoded
-// URL forever. A dynamic route's template takes `_` (no game ID is one, see mintGameId), the
-// not-found page the name the host serves for a missing route. public/_redirects and the
+// Hosts and proxies disagree about how `[` and `+` are spelled in an address, so no exported
+// file name holds them. A dynamic route's template takes `_` (no game ID is one, see mintGameId), the
+// not-found page the name the server serves for a missing route. public/_redirects and the
 // service worker below name the same files. For the same reason app.json turns off Expo
 // Router's async routes on the web, which would name script chunks after these route files.
 for (const [from, to] of [

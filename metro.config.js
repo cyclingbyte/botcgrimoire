@@ -1,5 +1,5 @@
-// Metro is Expo's bundler. The asset plugin keeps exported paths free of characters the host
-// redirects.
+// Metro is Expo's bundler. The asset plugin keeps exported paths free of characters a host
+// might redirect.
 const { createHash } = require('node:crypto')
 const path = require('node:path')
 const { getDefaultConfig } = require('expo/metro-config')

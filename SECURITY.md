@@ -20,5 +20,5 @@ Report it privately, not in a public issue: use
 repository's Security tab, or write to `contact@botcgrimoire.com`. Say what an attacker could do
 and how to reproduce it, for example with the script file, link or QR code that triggers it.
 
-Only the current version is supported. Fixes ship to botcgrimoire.com from `main`, and an
-installed app takes them at its next update check.
+Only the current version is supported. Fixes land on `main` and reach the site with its next
+release, and an installed app takes them at its next update check.

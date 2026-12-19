@@ -94,8 +94,8 @@ the export, and a worker serves only URLs in its own precache list, pruning obso
 activation. A build that is incomplete or does not match never activates, rolls back any newly
 written entries, and leaves the previous build running.
 
-The host redirects `.html` addresses and browsers refuse a cached page with redirect history, so
-the worker strips it. Game addresses use exported route templates, since game ids exist only on
+Browsers refuse a cached page with redirect history, so the worker strips it, whatever a host or
+proxy in front redirects. Game addresses use exported route templates, since game ids exist only on
 the device. An unknown address gets the cached not-found page, never the homepage. The worker
 never touches IndexedDB, so a new build keeps every saved game.
 [App](app.md#offline-and-installation) owns when an update downloads and activates.
@@ -196,7 +196,7 @@ forgotten; `GET /api/scripts/<code>` gives the file back, `HEAD` says whether it
 and `DELETE` with the key removes it. The page itself is the scripts page, so it opens offline
 like any other and only the script waits on the network. A deposit is refused past 3 MB in all,
 256 kB of text once its images are set aside, 500 kB for one image, 120 different images or 250
-items. `src/store/scriptShareProtocol.ts` holds these for the app and the Worker alike.
+items. `src/store/scriptShareProtocol.ts` holds these for the app and the server alike.
 
 A device keeps the links it made in `localStorage` under `botcgrimoire-script-links`: for each
 its code, its key, when it would be forgotten, the script's name and a fingerprint of the file.
@@ -208,7 +208,7 @@ Clearing the site's data loses the keys, and the links then last until nobody op
 days.
 
 A carried link is `/scripts#script=` followed by the script file as compact JSON, raw deflate
-and base64url. Browsers never send the fragment to the host, so the host learns nothing and the
+and base64url. Browsers never send the fragment to the server, so the server learns nothing and the
 link opens offline. The app made these before the site kept scripts and makes none now, but
 those already sent are still read. Reading also accepts the official Script Tool's links, and
 runs the same checks as an imported file. A link that inflates past a size cap is refused.

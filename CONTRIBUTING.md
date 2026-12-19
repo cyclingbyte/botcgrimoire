@@ -25,8 +25,8 @@ so a pull request that crosses one won't be merged.
   identifier or a cookie won't be merged.
 
 Open an issue first for a bigger change, a new dependency, font or large image, or anything that
-touches the lockfile or `.github/workflows/`. Merging to `main` deploys the site, so those get a
-closer look.
+touches the lockfile or `.github/workflows/`. Those end up on the server, so they get a closer
+look.
 
 ## Game content and translations
 
@@ -83,7 +83,7 @@ How to write the line:
 | Kind | Write | Not |
 | --- | --- | --- |
 | `new` | On a phone or tablet, a long press on a character's token opens its reminders. | Add a hold grab to useBoardDrag that opens the reminder drawer. |
-| `new` | Share the town: players follow the game on their own phone from a code or a QR code. | Online mode via a Durable Object relay. |
+| `new` | Share the town: players follow the game on their own phone from a code or a QR code. | Online mode via a WebSocket relay. |
 | `better` | End of day: Start night 2 with two short keys, No execution or Execute the player on the block. | Refactor the day footer into two buttons. |
 | `fix` | The board no longer slides sideways on a phone. | Fixed overflow-x on body. |
 | `fix` | A change made just before the page reloads is no longer lost. | IndexedDB writes now commit their own transaction. |

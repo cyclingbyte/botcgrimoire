@@ -1,12 +1,12 @@
 // A script's short link (docs/store.md, Script links): the app's side of depositing a
-// script file with the site's Worker, reading one back by its code, and deleting it. With the
+// script file with the site's server, reading one back by its code, and deleting it. With the
 // shared town it is the only thing in the app that uses the network, and only when asked: the
 // Storyteller opens Share on a script, or someone opens a link. A link from before, which carries
 // the whole script in its address (scriptLink.ts), is still read and needs no server.
 import type { SharedScriptReceipt } from './scriptShareProtocol'
 import { sharedScriptLifetime, sharedScriptPath, sharedScriptsPath } from './scriptShareProtocol'
 
-// Why a short link was not made: no network, a script past the size the Worker takes, the Worker
+// Why a short link was not made: no network, a script past the size the server takes, the server
 // taking no more for now, or a file it would not keep.
 export type ShareFailure = 'offline' | 'tooLarge' | 'busy' | 'refused'
 
@@ -34,7 +34,7 @@ export const shareScript = async (file: string): Promise<SharedScriptReceipt | S
 }
 
 // The script file a code names, or why there is none: the code names nothing, or nothing any
-// more; no network; or the Worker could not answer.
+// more; no network; or the server could not answer.
 export const fetchSharedScript = async (code: string): Promise<{ readonly file: string } | 'gone' | 'offline' | 'failed'> => {
   const response = await answered(sharedScriptPath(code), { method: 'GET' })
   if (!response) return 'offline'
@@ -93,9 +93,9 @@ export const scriptPrint = async (file: string): Promise<string> => {
   return Array.from(digest.subarray(0, 16), byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-// The link this device made for this very file, if the Worker still has it. Until its ninety days
+// The link this device made for this very file, if the server still has it. Until its ninety days
 // are up it does, so nothing is asked; past them it lives on only if someone opened it since, and
-// the Worker says. Without an answer the link is shown: better a link that may have lapsed than
+// the server says. Without an answer the link is shown: better a link that may have lapsed than
 // losing the key to one that has not.
 export const sharedLinkFor = async (print: string, now = Date.now()): Promise<SharedLink | undefined> => {
   const link = readSharedLinks().find(each => each.print === print)
@@ -134,7 +134,7 @@ export const linkForScript = async (file: string, name: string, now = Date.now()
 
 // Deleting a script's link takes with it the links this device made for the script before it was
 // edited, which still give it as it was. True once the link itself is gone; an earlier one the
-// Worker could not be asked about stays on the device's list for the next time.
+// server could not be asked about stays on the device's list for the next time.
 export const deleteScriptLinks = async (link: SharedLink): Promise<boolean> => {
   const earlier = readSharedLinks().filter(each => each.name === link.name && each.code !== link.code)
   const gone = await Promise.all([link, ...earlier].map(async each => ({ code: each.code, gone: await deleteSharedScript(each) })))

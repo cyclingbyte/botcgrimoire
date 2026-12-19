@@ -1,6 +1,4 @@
-# Checks every pull request. A push to main runs the same checks, then ships that export to
-# botcgrimoire.com with the Worker in wrangler.jsonc, using the CLOUDFLARE_ACCOUNT_ID and
-# CLOUDFLARE_API_TOKEN secrets.
+# Checks every pull request and every push to main. Nothing is deployed from here (docs/ci.md).
 name: CI
 
 on:
@@ -8,8 +6,7 @@ on:
   # would then block the merge.
   pull_request:
   # A push that changes only Markdown or the license changes nothing the app bundles, and its pull
-  # request already ran the checks, so its run would spend Actions minutes to deploy the same
-  # files. Run by hand to ship anyway.
+  # request already ran the checks.
   push:
     branches: [main]
     paths-ignore:
@@ -21,7 +18,7 @@ on:
 permissions:
   contents: read
 
-# A newer push replaces the run still going on the same branch, deploys included.
+# A newer push replaces the run still going on the same branch.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -52,16 +49,6 @@ jobs:
       - run: npx playwright install --only-shell chromium
       - name: Verify the application and exported site
         run: npm run verify
-      # Only this repository holds the Cloudflare secrets, so a fork's main skips the deploy instead
-      # of failing it. They are in this step's environment alone, but every earlier step shares its
-      # runner and could rewrite node_modules/wrangler, which this step then runs with them. So a
-      # change to the dependencies or the lockfile is reviewed as one that could deploy.
-      - name: Deploy
-        if: github.repository == 'btroussel/botcgrimoire' && github.ref == 'refs/heads/main'
-        run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

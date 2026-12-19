@@ -3,6 +3,7 @@ node_modules
 dist/
 expo-env.d.ts
 .DS_Store
-.wrangler/
 test-results/
-.dev.vars
+# The bundled server, and the databases of one run on this machine.
+/build/
+/data/

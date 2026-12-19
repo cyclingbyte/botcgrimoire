@@ -12,7 +12,6 @@ export default defineConfig({
   webServer: {
     command: 'node tools/browser/server.mjs',
     url: 'http://127.0.0.1:4173/__test__/ready',
-    env: { WRANGLER_SEND_METRICS: 'false', WRANGLER_LOG_PATH: '.wrangler/test-logs' },
     timeout: 60_000,
   },
 })

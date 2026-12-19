@@ -35,14 +35,12 @@ const layering = Object.entries(layers).map(([layer, banned]) => ({
 
 module.exports = defineConfig([
   expoConfig,
-  { ignores: ['android/**', 'dist/*', '.expo/*', '.claude/**', '.wrangler/**', 'test-results/**', 'src/content/generated/*'] },
+  { ignores: ['android/**', 'dist/*', '.expo/*', '.claude/**', 'build/**', 'test-results/**', 'src/content/generated/*'] },
   {
     files: ['tools/**/*.mjs', '*.config.js', '*.config.mts'],
     languageOptions: {
       globals: { Buffer: 'readonly', process: 'readonly', console: 'readonly', URL: 'readonly', __dirname: 'readonly', require: 'readonly', module: 'writable' },
     },
   },
-  // The relay runs on Cloudflare's runtime, which provides its own modules.
-  { files: ['worker/**/*.ts'], rules: { 'import/no-unresolved': ['error', { ignore: ['^cloudflare:'] }] } },
   ...layering,
 ])

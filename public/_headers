@@ -1,4 +1,4 @@
-# Cloudflare serves the export with these headers. HTML and the service worker are checked
+# The server (server/files.ts) serves the export with these headers. HTML and the service worker are checked
 # on every load so a new build shows at once; hashed files never change in place.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains

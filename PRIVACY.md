@@ -14,9 +14,9 @@ A Storyteller can choose to send two things: sharing the town, so other screens 
 and a custom script's short link. [SECURITY.md](SECURITY.md) and
 [docs/model.md](docs/model.md#the-shared-town) say what each one sends and how long it is kept.
 
-Your IP address reaches Cloudflare, which hosts the site, as with any request on the web.
-Cloudflare uses it to deliver the request, and the site uses it to count requests per minute to
-turn away too many. The app loads no third-party script and sets no cookie.
+Your IP address reaches the site's server, as with any request on the web. The server uses it,
+in memory, to count requests and open connections and turn away too many. It writes no access
+log. The app loads no third-party script and sets no cookie.
 
 ## Contact
 

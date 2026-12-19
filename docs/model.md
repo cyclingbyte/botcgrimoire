@@ -101,7 +101,8 @@ not see, and a screen that only receives has nothing hidden to read.
 - Each player's own token travels apart from the town, keyed by seat, and the relay hands it only
   to the screen that claimed that seat. The relay holds what the table may see plus those tokens:
   never a character, side, reminder or note the Storyteller's board alone shows.
-- The relay is a Cloudflare Durable Object for each code, served from the app's own origin. It
+- The relay is part of the app's own server, served from the app's own origin. For each code it
+  handles one message at a time, so two claims can never both win a seat. It
   keeps the last script, view and tokens it was sent, so a late screen is caught up at once, and
   passes them on as it got them without reading them. A town nobody pushes to for 12 hours, or
   one the Storyteller stops sharing, is forgotten.
@@ -142,9 +143,9 @@ the link, as the town's does on its code.
   rules, and the images embedded in it. An official character is its id alone in a file
   ([Content](content.md#script-data)), so no official text or art is ever deposited. Nothing
   about the device or the person goes with it, and there is no account.
-- The site keeps it in one Cloudflare Durable Object, served from the app's own origin. Embedded
+- The server keeps it in a SQLite file, served from the app's own origin. Embedded
   images are set aside as bytes under their SHA-256, each kept once however many scripts use it,
-  and put back when the script is read. The Worker checks a deposit is a script file, keeps
+  and put back when the script is read. The server checks a deposit is a script file, keeps
   only PNG, JPEG and WebP images, told by their first bytes, and holds a deposit, its text, each
   image and a day's total to fixed sizes ([Store](store.md#script-links)).
 - A link is unlisted: nothing on the site lists or searches scripts, and the code in a link is
@@ -156,8 +157,8 @@ the link, as the town's does on its code.
   Share window, at once and for everyone, along with the links the device made for the script
   before it was edited. A script nobody opens for 90 days is forgotten, and each opening starts
   the wait again.
-- The host counts how often one address deposits or reads in a minute and turns away more.
-  Nothing about the caller is stored.
+- The server counts how often one address deposits or reads in a minute and turns away more.
+  The count lives in memory, and nothing about the caller is stored.
 
 A link needs a connection, and without one the window says so and offers to try again. Before the site kept
 scripts, a link carried the whole script in its address ([Store](store.md#script-links)). The

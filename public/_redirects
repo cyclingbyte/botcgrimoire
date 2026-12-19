@@ -5,7 +5,8 @@
 
 # Game IDs exist only on the device, so a deep link or reload on a game page serves the
 # exported route template, renamed `_` by tools/build-pwa.mjs and the file the service worker
-# picks offline. A 200 keeps the URL; no extension, or the host would redirect to strip it.
+# picks offline. A 200 keeps the URL; no extension, since the server answers a page by
+# its address without one.
 /game/:id/history /game/_/history 200
 /game/:id /game/_ 200
 /history/:id /history/_ 200

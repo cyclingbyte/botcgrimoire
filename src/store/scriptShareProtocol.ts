@@ -1,8 +1,8 @@
-// What the app and the site's Worker agree on for a script's short link (docs/model.md, Short
-// script links): the code, the addresses, and the limits a deposit is held to. The Worker keeps
+// What the app and the site's server agree on for a script's short link (docs/model.md, Short
+// script links): the code, the addresses, and the limits a deposit is held to. The server keeps
 // the script file under a code it mints, and gives it back to whoever has the link.
 //
-// Pure, with no I/O, so the Worker and the app share it.
+// Pure, with no I/O, so the server and the app share it.
 import { townCodeAlphabet } from './townProtocol'
 
 // Short enough for a small QR code, and long enough that nobody finds one by trying: 31 to the
@@ -24,7 +24,7 @@ export const mintScriptCode = (): string => {
 export const shortLinkKey = '#s='
 export const shortLinkPath = (code: string): string => `/scripts${shortLinkKey}${code}`
 
-// Where the Worker answers: a deposit goes to the first, a script is read or deleted at the second.
+// Where the server answers: a deposit goes to the first, a script is read or deleted at the second.
 export const sharedScriptsPath = '/api/scripts'
 export const sharedScriptPath = (code: string): string => `${sharedScriptsPath}/${code}`
 

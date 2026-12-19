@@ -4,8 +4,8 @@
 // bytes under their SHA-256, so the same icon in ten scripts is kept once, and put back when the
 // script is read.
 //
-// Pure but for the shelf it is handed, so a test runs it with a map and worker/index.ts with the
-// Durable Object's SQLite.
+// Pure but for the shelf it is handed, so a test runs it with a map and server/shelf.ts with
+// SQLite.
 import { isScriptCode, mintScriptCode, scriptShareLimits, sharedScriptLifetime } from '../src/store/scriptShareProtocol'
 import type { SharedScriptReceipt } from '../src/store/scriptShareProtocol'
 import { randomKey } from '../src/store/townProtocol'
@@ -43,8 +43,8 @@ export interface Library {
   readonly now: () => number
 }
 
-// Beyond one person's use, the shelf as a whole stays inside what the host gives for free: a day
-// takes so many deposits and bytes, and the shelf stops growing well before its storage is full.
+// Beyond one person's use, the shelf as a whole is bounded, so strangers cannot fill the server's
+// disk: a day takes so many deposits and bytes, and the shelf stops growing at a fixed size.
 export const libraryLimits = {
   dailyDeposits: 500,
   dailyBytes: 300_000_000,

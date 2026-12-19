@@ -1,5 +1,5 @@
 // What the Storyteller's device, the relay and the screens following a shared town say to each
-// other over one WebSocket each (docs/model.md, The shared town). The relay is worker/room.ts. It
+// other over one WebSocket each (docs/model.md, The shared town). The relay is server/room.ts. It
 // keeps the last of each thing it was sent so a screen that joins late is caught up, and never
 // reads a view: the Storyteller's device builds every view from the spectators' allowlist, so
 // what the relay holds is what the table may already see, plus each player's own token, which

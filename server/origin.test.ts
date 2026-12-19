@@ -1,9 +1,8 @@
 import { sameSite } from './origin'
 
-const asked = (url: string, origin?: string) =>
-  sameSite(new Request(url, origin === undefined ? {} : { headers: { Origin: origin } }), new URL(url))
+const asked = (url: string, origin?: string) => sameSite(origin, new URL(url))
 
-describe('who may call the Worker', () => {
+describe('who may call the server', () => {
   it('answers its own pages and a request that names no origin', () => {
     expect(asked('https://botcgrimoire.com/api/scripts', 'https://botcgrimoire.com')).toBe(true)
     expect(asked('https://botcgrimoire.com/api/scripts')).toBe(true)

@@ -4,7 +4,7 @@
 // that claimed its seat. It never reads a view or a token: it passes on the text it was given.
 //
 // Pure apart from the storage and sockets it is handed, so the tests drive it without the
-// platform. worker/index.ts binds it to a Durable Object.
+// platform. server/towns.ts hands it those.
 import type { HostMessage, RelayMessage, ViewerMessage } from '../src/store/townProtocol'
 import { townLimits } from '../src/store/townProtocol'
 

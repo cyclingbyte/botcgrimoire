@@ -1,14 +1,29 @@
-import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import { createRequire } from 'node:module'
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { createServer, request as forward } from 'node:http'
 import { connect } from 'node:net'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const { createTestHarness } = createRequire(import.meta.url)('wrangler')
-
-// Run the production routing rules. Only the worker script varies between test releases;
-// a proxy is needed because browsers fetch worker updates outside Playwright's routing.
-const host = createTestHarness({ workers: [{ configPath: './wrangler.jsonc' }] })
-const { url: harness } = await host.listen()
+// Run the production server, on a port and databases of its own. Only the worker script varies
+// between test releases; a proxy is needed because browsers fetch worker updates outside
+// Playwright's routing.
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const data = await mkdtemp(path.join(tmpdir(), 'botc-browser-'))
+const site = spawn(process.execPath, [path.join(root, 'build/server.cjs')], {
+  stdio: ['ignore', 'pipe', 'inherit'],
+  // Every spec calls from this one machine, so the limits per address are set out of their way.
+  env: { ...process.env, PORT: '0', HOST: '127.0.0.1', DIST: path.join(root, 'dist'), DATA_DIR: data,
+    DEPOSITS_PER_MINUTE: '1000', READS_PER_MINUTE: '10000', NEW_TOWNS_PER_HOUR: '1000' },
+})
+const port = await new Promise((resolve, reject) => {
+  site.once('exit', code => reject(new Error(`The server stopped with ${code}`)))
+  site.stdout.on('data', text => {
+    const found = /Listening on port (\d+)/.exec(String(text))
+    if (found) resolve(Number(found[1]))
+  })
+})
 const original = await readFile(new URL('../../dist/sw.js', import.meta.url), 'utf8')
 let release = 'v1'
 const server = createServer(async (request, response) => {
@@ -31,26 +46,21 @@ const server = createServer(async (request, response) => {
       response.end(script); return
     }
     if (url.pathname === '/__test__/missing.js') { response.writeHead(503); response.end(); return }
-    // A deposited script's body goes through whole; nothing else the app sends has one.
-    const chunks = []
-    for await (const chunk of request) chunks.push(chunk)
-    const body = chunks.length > 0 ? Buffer.concat(chunks) : undefined
-    const result = await host.fetch(url, { method: request.method, headers: request.headers, redirect: 'manual', ...(body ? { body } : {}) })
-    const headers = Object.fromEntries(result.headers)
-    delete headers['content-length']
-    delete headers['content-encoding']
-    response.writeHead(result.status, headers)
-    response.end(Buffer.from(await result.arrayBuffer()))
+    // The request goes on as it came, the host it named included.
+    const onward = forward({ host: '127.0.0.1', port, method: request.method, path: request.url, headers: request.headers }, answer => {
+      response.writeHead(answer.statusCode, answer.headers)
+      answer.pipe(response)
+    })
+    onward.on('error', error => { console.error(error); response.destroy() })
+    request.pipe(onward)
   } catch (error) {
     console.error(error)
     response.writeHead(500); response.end(String(error))
   }
 })
-// The shared town's sockets go straight through to the harness, which runs the relay's Durable
-// Object as production does. A script's short link goes through the proxy above to the same
-// harness, and its own Durable Object.
+// The shared town's sockets go straight through to the server.
 server.on('upgrade', (request, socket, head) => {
-  const upstream = connect(Number(harness.port), harness.hostname, () => {
+  const upstream = connect(port, '127.0.0.1', () => {
     const lines = [`${request.method} ${request.url} HTTP/1.1`]
     for (let i = 0; i < request.rawHeaders.length; i += 2) lines.push(`${request.rawHeaders[i]}: ${request.rawHeaders[i + 1]}`)
     upstream.write(`${lines.join('\r\n')}\r\n\r\n`)
@@ -63,6 +73,14 @@ server.on('upgrade', (request, socket, head) => {
   socket.on('error', drop)
 })
 server.listen(4173, '127.0.0.1')
-const stop = async () => { server.closeAllConnections(); server.close(); await host.close() }
+const stop = async () => {
+  server.closeAllConnections()
+  server.close()
+  site.removeAllListeners('exit')
+  const gone = new Promise(resolve => site.once('exit', resolve))
+  site.kill('SIGTERM')
+  await gone
+  await rm(data, { recursive: true, force: true })
+}
 process.once('SIGTERM', stop)
 process.once('SIGINT', stop)

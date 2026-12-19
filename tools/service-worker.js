@@ -32,7 +32,7 @@ const verified = async (response, hash) => {
 
 // Code, fonts and art carry a content hash in their file name, so they share one immutable
 // cache across releases and reuse the browser's HTTP cache on first install. Pages and other
-// stable URLs live in the versioned shell cache and always validate against the host.
+// stable URLs live in the versioned shell cache and always validate against the server.
 const hashedName = (url) => url.startsWith('/assets/') || url.startsWith('/_expo/static/')
 
 const download = async (url, hash) => {
@@ -142,9 +142,9 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return
-  // The Worker or the host answers these, never the app: a cached shell or the offline not-found
-  // page must never stand in for the site's API.
-  if (/^\/(api|cdn-cgi)(\/|$)/.test(url.pathname)) return
+  // The server answers these, never the app: a cached shell or the offline not-found page must
+  // never stand in for the site's API.
+  if (/^\/api(\/|$)/.test(url.pathname)) return
   event.respondWith((async () => {
     // Storage can be evicted or unavailable. That must not break an online launch.
     const cached = async (cacheName, key) => {
@@ -165,7 +165,7 @@ self.addEventListener('fetch', (event) => {
         const missing = await cached(CACHE, '/404.html')
         if (missing) return new Response(missing.body, { status: 404, headers: missing.headers })
       }
-      // A missing route must reach the host, not silently become the cached homepage.
+      // A missing route must reach the server, not silently become the cached homepage.
       // Do not cache fresh HTML beside code from an older build.
       return fetch(event.request)
     }

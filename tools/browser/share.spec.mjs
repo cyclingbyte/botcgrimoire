@@ -280,7 +280,7 @@ test('without a connection no link is made, and the window says why', async ({ b
 })
 
 // The app no longer makes a link that carries its script, but those already sent still open, on
-// a device that has never been online with the site's Worker.
+// a device that has never been online with the site's server.
 test('a link from before, which carries its script, still opens and is saved once', async ({ browser, baseURL }) => {
   const { context, page } = await device(browser, baseURL)
   try {

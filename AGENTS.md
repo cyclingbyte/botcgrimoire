@@ -54,7 +54,8 @@ matters: small polish, renames, refactors, tests, docs and CI add none.
 The app counts nothing and sends nothing on its own ([PRIVACY.md](PRIVACY.md)). Don't add usage
 counting or analytics.
 
-A push to `main` deploys botcgrimoire.com once the checks pass. `main` takes changes only through
+The site is served by the Node server in `server/` ([docs/ci.md](docs/ci.md#serving)); nothing
+deploys from CI. `main` takes changes only through
 pull requests: merge one only when the developer asks or approves. On your own working branch,
 commit the files you changed and push freely.
 
