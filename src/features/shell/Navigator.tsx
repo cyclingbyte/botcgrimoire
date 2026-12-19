@@ -15,6 +15,7 @@ import { artIds } from '../../store/scriptSheet'
 import { preloadArt, preloadImage } from '../../ui/preloadArt'
 import { palette } from '../../ui/theme'
 import '../../ui/themes.css'
+import { useAppLinks } from './appLinks'
 import { followShades, keepsOneBar, phoneBar } from './barColour'
 import { followPwaRoute, registerPwa } from './pwa'
 import { VelvetColourContext } from '../../ui/Velvet'
@@ -22,6 +23,7 @@ import { pageTags } from './pageTags'
 
 export const Navigator = () => {
   useEffect(registerPwa, [])
+  useAppLinks()
   const store = useStore()
   const p = palette
   const pathname = usePathname()

@@ -4,6 +4,7 @@
 // only stops the other screens following until it comes back.
 import type { Alignment } from '../content'
 import type { Event, Phase } from '../engine'
+import { publicOrigin } from './server'
 import type { HostMessage, RelayMessage, ViewerMessage } from './townProtocol'
 import { mintTownCode, randomKey, townSocketPath } from './townProtocol'
 
@@ -28,7 +29,7 @@ export const connectTown = (code: string, hello: () => readonly (HostMessage | V
   let stopped = false
   let wait = 1_000
   let retry: ReturnType<typeof setTimeout> | undefined
-  const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${townSocketPath(code)}`
+  const url = `${publicOrigin().replace(/^http/, 'ws')}${townSocketPath(code)}`
 
   const open = () => {
     if (stopped || (socket && socket.readyState <= WebSocket.OPEN)) return

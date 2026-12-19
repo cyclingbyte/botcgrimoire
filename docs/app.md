@@ -579,6 +579,19 @@ the middle of a game would close a card being shown to a player or an open sheet
 open beside the game can still let the build in. A failed download keeps the current build.
 [Store](store.md#offline-build-recovery) owns caches and recovery.
 
+## The Android app
+
+The Android app is the web export inside Capacitor, so it has the same screens and works offline
+from the first start, with no service worker. Its page is its own, not the site's: sharing the town
+and script links go to the site, and every link and QR code it shows is a web link that opens
+anywhere. A link to the site's town or scripts page, tapped on a phone with the app, opens in the
+app, closing any window that was open. The QR scanner is offered there too. Back closes the newest
+window or step as it does in a browser, then goes back a page, then leaves the app. There is no
+second window, so no spectator window.
+
+What a browser does and Android's web view does not is not yet covered: saving a script or a game
+as a file, and printing.
+
 ## Language
 
 The language chosen in Settings wins on every screen, whatever the URL. On first use a translated

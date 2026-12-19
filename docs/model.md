@@ -101,7 +101,7 @@ not see, and a screen that only receives has nothing hidden to read.
 - Each player's own token travels apart from the town, keyed by seat, and the relay hands it only
   to the screen that claimed that seat. The relay holds what the table may see plus those tokens:
   never a character, side, reminder or note the Storyteller's board alone shows.
-- The relay is part of the app's own server, served from the app's own origin. For each code it
+- The relay is part of the app's own server, which also serves the web app. For each code it
   handles one message at a time, so two claims can never both win a seat. It
   keeps the last script, view and tokens it was sent, so a late screen is caught up at once, and
   passes them on as it got them without reading them. A town nobody pushes to for 12 hours, or

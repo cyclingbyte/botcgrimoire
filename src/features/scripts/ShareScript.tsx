@@ -13,6 +13,7 @@ import { hasEmbeddedArt, hasEmbeddedLogo } from '../../store/scriptLink'
 import type { ShareFailure, SharedLink } from '../../store/scriptShare'
 import { deleteScriptLinks, linkForScript } from '../../store/scriptShare'
 import { shortLinkPath } from '../../store/scriptShareProtocol'
+import { publicOrigin } from '../../store/server'
 import { Button } from '../../ui/Button'
 import { Sheet } from '../../ui/Sheet'
 import { hairline, palette, space, type } from '../../ui/theme'
@@ -90,7 +91,7 @@ export const ShareScript = ({ visible, script, onClose, onExport }: ShareScriptP
     setAttempt(attempt + 1)
   }
 
-  const shortLink = short && isWeb ? `${window.location.origin}${shortLinkPath(short.code)}` : undefined
+  const shortLink = short && isWeb ? `${publicOrigin()}${shortLinkPath(short.code)}` : undefined
 
   // Without a secure page or the permission there is no clipboard; the link is shown either way,
   // to select by hand.

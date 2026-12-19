@@ -11,12 +11,22 @@ const count = (name: string): number | undefined => {
   return Number.isInteger(value) && value > 0 ? value : undefined
 }
 
+// The app's signing certificates, as `keytool` prints their SHA-256, separated by commas.
+const certificates = (process.env.ANDROID_CERT_SHA256 ?? '').split(',').map(each => each.trim().toUpperCase()).filter(Boolean)
+  // A mistake here only keeps links from opening in the app: the site still has to start.
+  .filter(each => {
+    const fingerprint = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(each)
+    if (!fingerprint) console.warn('ANDROID_CERT_SHA256 holds something that is no SHA-256 fingerprint, and it is left out')
+    return fingerprint
+  })
+
 const port = Number(process.env.PORT ?? 3000)
 const host = process.env.HOST ?? '0.0.0.0'
 const site = createSite({
   dist: process.env.DIST ?? 'dist',
   data: process.env.DATA_DIR ?? 'data',
   trustProxy: process.env.TRUST_PROXY === '1',
+  appCertificates: certificates,
   perMinute: { deposits: count('DEPOSITS_PER_MINUTE'), reads: count('READS_PER_MINUTE') },
   caps: count('NEW_TOWNS_PER_HOUR') === undefined ? {} : { newTownsPerHour: count('NEW_TOWNS_PER_HOUR')! },
 })

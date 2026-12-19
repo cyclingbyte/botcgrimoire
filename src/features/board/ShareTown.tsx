@@ -14,6 +14,7 @@ import type { SeatId } from '../../engine'
 import type { GameId } from '../../store'
 import { useStore } from '../../store'
 import { isWeb } from '../../store/browser'
+import { publicOrigin } from '../../store/server'
 import { elapsedClockStart, elapsedPlayTime, gameClock } from '../../store/gameTiming'
 import { readOpenBallot, watchOpenBallot } from '../../store/openBallot'
 import { boardOf, openSession } from '../../store/session'
@@ -233,7 +234,7 @@ export const ShareTown = ({ visible, share, seats, colour, t, onOpenWindow, onCl
     const timer = setTimeout(() => setCopied('no'), 2000)
     return () => clearTimeout(timer)
   }, [copied])
-  const link = town && isWeb ? `${window.location.origin}${townPagePath(town.code)}` : undefined
+  const link = town && isWeb ? `${publicOrigin()}${townPagePath(town.code)}` : undefined
   const copy = () => {
     if (link === undefined) return
     try {

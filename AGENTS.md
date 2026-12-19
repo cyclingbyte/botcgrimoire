@@ -5,8 +5,9 @@ Storyteller runs a game from: the seating circle, each player's role and states,
 and the night reference order, on one device. The app records manual edits, nominations and
 votes. The Storyteller resolves every ability and records every consequence.
 
-It is a web app only, an installable offline PWA hosted at botcgrimoire.com, built with Expo for
-web (Metro bundles it) and no native build. Offline first: a game never needs the network, so
+It is an installable offline PWA, built with Expo for web (Metro bundles it), served by its own
+server at botcgrim.cyclingbyte.de. The Android app is that same export inside Capacitor
+([docs/ci.md](docs/ci.md#the-android-app)). Offline first: a game never needs the network, so
 every piece of data and art is bundled. The UI text has one folder of JSON per locale under
 `src/content/locales/`, named by its BCP 47 tag and registered by `npm run content`.
 
@@ -61,7 +62,7 @@ commit the files you changed and push freely.
 
 Other agents may be working in the same checkout. Re-read a file before editing it, preserve
 unrelated changes, and never reset the working tree to make a task easier. Expo guidance about
-EAS, native builds or native modules does not apply here.
+EAS, native builds or native modules does not apply here: the Android app is Capacitor's.
 
 ## Character support
 

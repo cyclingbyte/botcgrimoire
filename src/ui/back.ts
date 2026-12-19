@@ -41,6 +41,24 @@ const playEscape = () => {
   }
 }
 
+// Acts on the newest level, or answers that none is open.
+export const pressBack = (): boolean => {
+  const newest = levels.at(-1)
+  if (!newest) return false
+  if (newest.back) newest.back()
+  else playEscape()
+  return true
+}
+
+// Closes every window, menu and card, one after another as each leaves, such as when a link
+// takes the app to another page. A step under them stays as it is. The bound only stops a
+// window that will not close from keeping this at it.
+export const closeLayers = (tries = 8) => {
+  if (tries === 0 || !levels.some(level => !level.back)) return
+  playEscape()
+  setTimeout(() => closeLayers(tries - 1), 50)
+}
+
 const arm = () => {
   const Watcher = watcherClass()
   if (watcher || levels.length === 0 || !Watcher) return
@@ -52,11 +70,7 @@ const arm = () => {
   watcher = current
   current.onclose = () => {
     if (watcher === current) watcher = undefined
-    const newest = levels.at(-1)
-    if (!keyboardEscape && newest) {
-      if (newest.back) newest.back()
-      else playEscape()
-    }
+    if (!keyboardEscape) pressBack()
     // A level can stay open under the one that closed: stand again once the close has rendered.
     setTimeout(arm, 0)
   }

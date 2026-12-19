@@ -5,6 +5,7 @@
 // the whole script in its address (scriptLink.ts), is still read and needs no server.
 import type { SharedScriptReceipt } from './scriptShareProtocol'
 import { sharedScriptLifetime, sharedScriptPath, sharedScriptsPath } from './scriptShareProtocol'
+import { apiBase } from './server'
 
 // Why a short link was not made: no network, a script past the size the server takes, the server
 // taking no more for now, or a file it would not keep.
@@ -12,7 +13,7 @@ export type ShareFailure = 'offline' | 'tooLarge' | 'busy' | 'refused'
 
 const answered = async (path: string, init: RequestInit): Promise<Response | undefined> => {
   try {
-    return await fetch(path, { ...init, cache: 'no-store' })
+    return await fetch(`${apiBase()}${path}`, { ...init, cache: 'no-store' })
   } catch {
     return undefined
   }

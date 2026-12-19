@@ -197,6 +197,51 @@ describe('short script links', () => {
   })
 })
 
+describe('the Android app', () => {
+  const site = 'botcgrim.cyclingbyte.de'
+  // As the app asks the site: its own origin, the site's host.
+  const ask = (host: string, method: string, headers: Record<string, string> = {}, body?: string) =>
+    new Promise<{ status: number; headers: Record<string, unknown> }>((resolve, reject) => {
+      const [hostname, port] = host.split(':')
+      const request = httpRequest({ hostname, port, path: '/api/scripts', method, headers: { Host: site, Origin: 'https://localhost', ...headers } }, response => {
+        response.resume()
+        resolve({ status: response.statusCode!, headers: response.headers })
+      })
+      request.on('error', reject)
+      request.end(body)
+    })
+
+  it('is told it may ask, and can read every answer, a refusal too', async () => {
+    const { host } = await start({ perMinute: { deposits: 1 } })
+    const before = await ask(host, 'OPTIONS', { 'Access-Control-Request-Method': 'DELETE' })
+    expect(before.status).toBe(204)
+    expect(before.headers['access-control-allow-origin']).toBe('https://localhost')
+    expect(before.headers['access-control-allow-methods']).toContain('DELETE')
+    expect(before.headers['access-control-allow-headers']).toContain('Authorization')
+    for (const status of [201, 429]) {
+      const answered = await ask(host, 'POST', { 'Content-Length': String(script.length) }, script)
+      expect([answered.status, answered.headers['access-control-allow-origin'], answered.headers.vary]).toEqual([status, 'https://localhost', 'Origin'])
+    }
+  })
+
+  it('gets no such word for another site', async () => {
+    const { host } = await start()
+    const refused = await ask(host, 'OPTIONS', { Origin: 'https://example.com' })
+    expect([refused.status, refused.headers['access-control-allow-origin']]).toEqual([403, undefined])
+  })
+
+  it('may open the site\'s links once its certificate is named', async () => {
+    const without = await start()
+    expect((await without.get('/.well-known/assetlinks.json')).status).toBe(404)
+    const fingerprint = Array<string>(32).fill('AB').join(':')
+    const { get } = await start({ appCertificates: [fingerprint] })
+    const found = await get('/.well-known/assetlinks.json')
+    expect([found.status, found.headers.get('content-type')]).toEqual([200, 'application/json'])
+    expect(await found.json()).toEqual([{ relation: ['delegate_permission/common.handle_all_urls'],
+      target: { namespace: 'android_app', package_name: 'de.cyclingbyte.botcgrim', sha256_cert_fingerprints: [fingerprint] } }])
+  })
+})
+
 describe('the shared town\'s sockets', () => {
   it('give one seat to one of two screens that claim it at once', async () => {
     const { host } = await start()

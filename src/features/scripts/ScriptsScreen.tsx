@@ -5,12 +5,13 @@
 // open is this screen's own state; the scripts themselves live in the store, and an editor's
 // unsaved work is kept beside them until it is saved or discarded.
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import type { CustomScript, Homebrew, Script, UiKey } from '../../content'
 import { editionAuthor, gameText, isCustom, scriptAuthor } from '../../content'
 import type { SavedScript } from '../../store'
+import { takeScriptLink, waitingScriptLink, watchScriptLink } from '../../store/appLink'
 import { namesake, sameScriptFile, useStore } from '../../store'
 import { isWeb, pickTextFile } from '../../store/browser'
 import { linkKey } from '../../store/scriptLink'
@@ -130,6 +131,37 @@ export const ScriptsScreen = () => {
     return 'errors' in read ? { errors: invalid(read.errors) } : read
   }
 
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+  const openLink = (link: string) => {
+    void readLink(link).then((read) => {
+      if (!mounted.current) return
+      if ('errors' in read) {
+        forgetLink()
+        view({ kind: 'list' })
+        setImportErrors(read.errors)
+      } else {
+        setImportErrors([])
+        setKeepFailed(false)
+        view({ kind: 'received', script: read.script })
+      }
+    })
+  }
+  // In the Android app a link does not arrive in the address: it waits to be taken, by the
+  // Scripts screen on show.
+  const sent = useSyncExternalStore(watchScriptLink, waitingScriptLink, () => undefined)
+  const tookLink = useRef(false) // so a draft never reopens over the link's script or its error
+  useEffect(() => {
+    if (!ready || !focused || sent === undefined) return
+    tookLink.current = true
+    takeScriptLink()
+    openLink(sent)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- words are settled once the store is ready
+  }, [ready, focused, sent])
+
   // A share link opens its script in the reader, on arrival or when only the fragment changes.
   // It waits for the store, so its words are in the saved language and a script already saved
   // reads as that one from the start. Arriving without one reopens any unsaved draft; a link
@@ -139,21 +171,10 @@ export const ScriptsScreen = () => {
     let live = true
     const arrive = () => {
       if (!carriesLink(window.location.hash)) return false
-      void readLink(window.location.hash).then((read) => {
-        if (!live) return
-        if ('errors' in read) {
-          forgetLink()
-          view({ kind: 'list' })
-          setImportErrors(read.errors)
-        } else {
-          setImportErrors([])
-          setKeepFailed(false)
-          view({ kind: 'received', script: read.script })
-        }
-      })
+      openLink(window.location.hash)
       return true
     }
-    if (!arrive() && !toImport) {
+    if (!arrive() && !toImport && !tookLink.current) {
       void reopened().then((next) => {
         if (live) setOpen((current) => (current.kind === 'list' ? next : current))
       })

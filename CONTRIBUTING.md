@@ -17,10 +17,11 @@ so a pull request that crosses one won't be merged.
 - Free and non-commercial: no ads, paid features or sponsorship placements. The one exception is
   the voluntary tip link in About, which names no price and shows nowhere else in the app, and the
   repository's Sponsor button.
-- Web only: the app installs from the browser, with no app store builds.
+- One web app: it installs from the browser, and the Android app is the same export inside
+  Capacitor. No feature is written twice for it.
 - Clearly unofficial: nothing that could pass for a TPI product.
 - Offline and private: a game never needs the network, so no requests to other sites and no
-  external scripts. The app talks only to its own origin, to share the town or a script when the
+  external scripts. The app talks only to its own server, to share the town or a script when the
   Storyteller starts it, as [PRIVACY.md](PRIVACY.md) says. Usage counting, analytics, an
   identifier or a cookie won't be merged.
 

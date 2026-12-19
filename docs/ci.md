@@ -107,6 +107,24 @@ Traefik is not supported: the server would count its address, not the caller's. 
 to IPv6 visitors if Docker cannot pass their addresses to Traefik, so publish an AAAA record only
 once Traefik's log shows real IPv6 addresses.
 
+## The Android app
+
+`npm run build:android` builds the site and copies it into the Android project, which Android
+Studio or `./gradlew` in `android/` then builds. Nothing in CI builds it. The app asks the site
+named in [server.ts](../src/store/server.ts), so the site must run a server that knows the app:
+one from the same release or later. Installed apps update when their owner updates them, so the
+server keeps understanding their requests.
+
+For the site's links to open in the app, Android fetches `/.well-known/assetlinks.json` when the
+app is installed, and the server answers it from `ANDROID_CERT_SHA256` in `.env`: the SHA-256 of
+each certificate that signs the app, separated by commas. For a debug build,
+`keytool -list -v -keystore ~/.android/debug.keystore -storepass android` prints it. For an app
+from the Play Store it is the app signing key's, shown in Play Console. After installing,
+`adb shell pm get-app-links de.cyclingbyte.botcgrim` should say `verified`.
+
+The app keeps saved games under its page's address, `https://localhost`. Changing it in
+[capacitor.config.ts](../capacitor.config.ts) would lose them on every installed phone.
+
 ## Backups
 
 The shared scripts are the one thing worth keeping: a town lasts an evening.
@@ -127,6 +145,7 @@ docker compose up -d
 ## What the checks miss
 
 
+- Nothing builds or runs the Android app. A browser test stands in for its native side.
 - Nothing builds the Docker image or reads `compose.yaml` before it reaches the server.
 - CI runs Chromium. The separate WebKit run covers a subset of those tests.
   Safari, a real phone keyboard, the QR scanner and sharing still need a manual try. The print

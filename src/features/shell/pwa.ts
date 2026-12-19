@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import { isApp } from '../../store/server'
+
 type Status = 'unavailable' | 'downloading' | 'ready' | 'update' | 'error' | 'updateError'
 let status: Status = 'unavailable'
 let registration: ServiceWorkerRegistration | undefined
@@ -28,8 +30,15 @@ const applyPwaUpdate = () => {
   else settling = setTimeout(askForUpdate, 2_000)
 }
 export const followPwaRoute = (pathname: string) => { route = pathname; applyPwaUpdate() }
+// The Android app holds every file already. A worker there would keep a second copy, and go on
+// showing it after the app is updated, so one left by an earlier build goes too.
+const dropWorker = () => {
+  void navigator.serviceWorker.getRegistrations().then(all => Promise.all(all.map(each => each.unregister()))).catch(() => {})
+  void globalThis.caches?.keys().then(names => Promise.all(names.filter(name => name.startsWith('botc-grimoire-')).map(name => caches.delete(name)))).catch(() => {})
+}
 export function registerPwa() {
   if (__DEV__ || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  if (isApp()) return dropWorker()
   route = window.location.pathname
   let disposed = false
   let hadController = !!navigator.serviceWorker.controller

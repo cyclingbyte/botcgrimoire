@@ -8,6 +8,7 @@
     "build": "expo export --platform web && node tools/build-pwa.mjs && npm run build:server",
     "build:server": "esbuild server/main.ts --bundle --platform=node --target=node24 --format=cjs --external:bufferutil --external:utf-8-validate --outfile=build/server.cjs",
     "serve": "node build/server.cjs",
+    "build:android": "npm run build && cap sync android",
     "test:pwa": "node --test tools/pwa.test.mjs",
     "test:browser": "playwright test",
     "test:webkit": "playwright test --browser=webkit history.spec.mjs undo.spec.mjs two-windows.spec.mjs",
@@ -20,6 +21,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/assets": "^4.0.0",
     "@capacitor/core": "^9.2.0",
     "@expo/metro-runtime": "~58.0.15",

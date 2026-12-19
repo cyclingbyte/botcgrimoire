@@ -13,7 +13,7 @@ import { isTownCode } from '../src/store/townProtocol'
 import { openSite } from './files'
 import type { Answer } from './library'
 import { callerAddress, rateLimit } from './limits'
-import { sameSite } from './origin'
+import { appOrigin, sameSite } from './origin'
 import { openShelf } from './shelf'
 import type { TownCaps } from './towns'
 import { openTowns } from './towns'
@@ -26,9 +26,17 @@ export interface ServerOptions {
   readonly caps?: Partial<TownCaps> | undefined
   readonly now?: (() => number) | undefined
   readonly pingEvery?: number | undefined
+  readonly appCertificates?: readonly string[] | undefined // SHA-256 of the certificates that sign the Android app
 }
 
 const townAddress = /^\/api\/town\/([^/]+)$/
+// Android reads this to let the app, signed with one of these certificates, open the site's links.
+const appLinksPath = '/.well-known/assetlinks.json'
+const appPackage = 'de.cyclingbyte.botcgrim'
+const appLinks = (certificates: readonly string[]) => JSON.stringify([{
+  relation: ['delegate_permission/common.handle_all_urls'],
+  target: { namespace: 'android_app', package_name: appPackage, sha256_cert_fingerprints: certificates },
+}])
 
 // The address as the caller wrote it, on the host they asked for. Nothing for anything else.
 const addressOf = (request: IncomingMessage): URL | undefined => {
@@ -118,6 +126,18 @@ export const createSite = (options: ServerOptions) => {
     const url = addressOf(request)
     if (!url) return plain(response, 400, 'Bad request')
     if (url.pathname.startsWith('/api/')) {
+      // The Android app asks from another origin, and its browser hands it an answer, an error
+      // too, only when the answer names that origin.
+      response.setHeader('Vary', 'Origin')
+      if (request.headers.origin === appOrigin) response.setHeader('Access-Control-Allow-Origin', appOrigin)
+      // What a browser asks before a deposit or a deletion from another origin.
+      if (request.method === 'OPTIONS') {
+        return answer(response, sameSite(request.headers.origin, url) ? 204 : 403, {
+          'Access-Control-Allow-Methods': 'GET, HEAD, POST, DELETE',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+          'Access-Control-Max-Age': '86400',
+        })
+      }
       // For the container's health check.
       if (url.pathname === '/api/health') return plain(response, 200, 'ok')
       if (url.pathname === sharedScriptsPath || url.pathname.startsWith(`${sharedScriptsPath}/`)) return scripts(request, response, url)
@@ -126,6 +146,10 @@ export const createSite = (options: ServerOptions) => {
       return plain(response, 404, 'Not found')
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return answer(response, 405, { Allow: 'GET, HEAD' })
+    const certificates = options.appCertificates ?? []
+    if (url.pathname === appLinksPath && certificates.length > 0) {
+      return answer(response, 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' }, appLinks(certificates))
+    }
     const served = site(url.pathname, url.search, request.headers['if-none-match'])
     answer(response, served.status, served.headers, served.body)
   }

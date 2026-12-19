@@ -54,6 +54,7 @@ import { EndGame } from './EndGame'
 import { VictoryAnnouncement } from './VictoryAnnouncement'
 import { watchSpectators } from '../../store/spectators'
 import type { GameId } from '../../store'
+import { isApp } from '../../store/server'
 import { useStore } from '../../store'
 import { ShareTown, useTownShare } from './ShareTown'
 import { GameOverActions, actionsRoom, revealHintRoom } from './GameOverActions'
@@ -253,7 +254,8 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   const openSpectators = useCallback(() => { globalThis.open?.(`/game/${encodeURIComponent(id)}?view=spectator`, 'botc-spectator') }, [id])
   // A second window needs a desktop to drag it on. A device with only a touch screen shows one
   // page at a time, and mirroring it would put the grimoire on the table's screen.
-  const [secondWindow] = useState(() => globalThis.matchMedia?.('(any-pointer: fine)').matches === true)
+  // The Android app has no windows: the second one would replace the board.
+  const [secondWindow] = useState(() => !isApp() && globalThis.matchMedia?.('(any-pointer: fine)').matches === true)
   const { reveal } = b
   const revealSeat = useCallback((seat: SeatId) => reveal([seat]), [reveal])
   const revealRest = useCallback(() => reveal('all'), [reveal])

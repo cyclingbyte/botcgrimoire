@@ -23,6 +23,9 @@ it was last opened. A backup of the shared scripts may hold a deleted one for up
 and restoring a backup after a failure can bring such a script back. A shared town is forgotten
 when the Storyteller stops sharing it, or 12 hours after their device was last connected.
 
+In the Android app, sharing goes to the same server, and the camera is used only while you scan a
+script's QR code: the picture never leaves the phone.
+
 ## Contact
 
 Write to `contact@botcgrimoire.com` with a question about this page.
