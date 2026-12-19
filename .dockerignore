@@ -1,0 +1,13 @@
+# Only what the build reads goes to Docker: no installed packages, old builds, databases, secrets
+# or the Android project.
+*
+!app.json
+!assets
+!metro.config.js
+!package.json
+!package-lock.json
+!public
+!server
+!src
+!tools
+!tsconfig.json

@@ -7,3 +7,6 @@ test-results/
 # The bundled server, and the databases of one run on this machine.
 /build/
 /data/
+# Settings of one deployment, and copies of its shared scripts.
+/.env
+/backups/

@@ -18,6 +18,11 @@ Your IP address reaches the site's server, as with any request on the web. The s
 in memory, to count requests and open connections and turn away too many. It writes no access
 log. The app loads no third-party script and sets no cookie.
 
+A shared script stays on the server until the device that made it deletes it, or for 90 days after
+it was last opened. A backup of the shared scripts may hold a deleted one for up to 14 days more,
+and restoring a backup after a failure can bring such a script back. A shared town is forgotten
+when the Storyteller stops sharing it, or 12 hours after their device was last connected.
+
 ## Contact
 
 Write to `contact@botcgrimoire.com` with a question about this page.

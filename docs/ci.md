@@ -61,7 +61,7 @@ an API minimatch 11 kept. Drop the entry once Expo's own range allows a fixed mi
 One Node process ([server](../server/main.ts)) serves the export and, under `/api/`, the shared
 town's relay and the short script links. `npm run build` writes the site to `dist/` and bundles
 the server with its one dependency into `build/server.cjs`, which runs without `node_modules`.
-`npm run serve` starts it. Nothing deploys it from CI.
+`npm run serve` starts it.
 
 It reads its settings from the environment: `PORT` (3000), `HOST`, `DIST` (`dist`), `DATA_DIR`
 (`data`, where `library.db` and `towns.db` live), and `TRUST_PROXY=1` behind a reverse proxy, so
@@ -76,8 +76,58 @@ leaves installed apps alone. The build step logs the precache version, and Setti
 first seven characters, so a bug report's version names the build it came from. A commit hash
 would not do: it would change the bundle on every push.
 
+## Deploy
+
+The site runs as one container behind a Traefik that is already there, with its databases on the
+`data` volume. It needs Docker Engine 25 or later with the Compose plugin. The image is built on
+the server, which takes about 2 GB of free memory, or swap. Nothing deploys it from CI: on the
+server, in a checkout of the repository,
+
+```bash
+git pull && docker compose build --pull && docker compose up -d && docker image prune -f
+```
+
+builds the image on a fresh Node base image, replaces the container and drops the old image.
+Docker's build cache grows with each build; `docker builder prune` empties it. Screens sharing a
+town reconnect by themselves.
+
+To go back, check out an earlier commit that has `compose.yaml` and run
+`docker compose up -d --build`. Switch back to the branch before the next update, since `git pull`
+does nothing on a checked-out commit.
+
+The first time, the domain's DNS must point at the server, and `.env` (from
+[.env.example](../.env.example)) names Traefik's network, HTTPS entrypoint and certificate
+resolver where they differ from the defaults in [compose.yaml](../compose.yaml). Redirecting
+plain HTTP to HTTPS is Traefik's own setting. The [Dockerfile](../Dockerfile) runs no package's
+install script, and the running image holds the exported site and the bundled server alone.
+
+The server trusts the last address in `X-Forwarded-For`, which Traefik writes. So no port is
+published, and everything on Traefik's network is trusted. A CDN or a second proxy in front of
+Traefik is not supported: the server would count its address, not the caller's. The same happens
+to IPv6 visitors if Docker cannot pass their addresses to Traefik, so publish an AAAA record only
+once Traefik's log shows real IPv6 addresses.
+
+## Backups
+
+The shared scripts are the one thing worth keeping: a town lasts an evening.
+[deploy/backup.sh](../deploy/backup.sh) copies them to `BACKUP_DIR` and deletes copies before they
+are 14 days old, which [PRIVACY.md](../PRIVACY.md) promises. Run it daily from cron, have cron
+mail its output to someone, since a failed backup is otherwise silent, and copy that folder off
+the server without keeping files longer than it does. The shared scripts can grow to 3 GB, so
+`BACKUP_DIR` to fourteen times that.
+
+Restoring a copy also brings back the scripts deleted since it was made. To restore one:
+
+```bash
+docker compose stop app
+docker compose run --rm --no-deps -T app sh -c 'rm -f /data/library.db-wal /data/library.db-shm && cat > /data/library.db' < backups/library-YYYY-MM-DD.db
+docker compose up -d
+```
+
 ## What the checks miss
 
+
+- Nothing builds the Docker image or reads `compose.yaml` before it reaches the server.
 - CI runs Chromium. The separate WebKit run covers a subset of those tests.
   Safari, a real phone keyboard, the QR scanner and sharing still need a manual try. The print
   tests check the A4 preview, including long scripts and night orders. Check page breaks and
