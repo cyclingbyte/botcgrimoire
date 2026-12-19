@@ -14,9 +14,8 @@ so a pull request that crosses one won't be merged.
   information, automatic deaths, expiring reminders or detecting a winner. The Storyteller rules on
   all of that. [docs/model.md](docs/model.md#character-support) says what character support can
   include.
-- Free and non-commercial: no ads, paid features or sponsorship placements. The one exception is
-  the voluntary tip link in About, which names no price and shows nowhere else in the app, and the
-  repository's Sponsor button.
+- Free and non-commercial: no ads, paid features, tip links or sponsorship placements. About
+  links to the official shop, to support the game's creators.
 - One web app: it installs from the browser, and the Android app is the same export inside
   Capacitor. No feature is written twice for it.
 - Clearly unofficial: nothing that could pass for a TPI product.
@@ -26,8 +25,8 @@ so a pull request that crosses one won't be merged.
   identifier or a cookie won't be merged.
 
 Open an issue first for a bigger change, a new dependency, font or large image, or anything that
-touches the lockfile or `.github/workflows/`. Those end up on the server, so they get a closer
-look.
+touches the lockfile or `.github/workflows/`. The lockfile ends up on the server and workflows run
+on the repository's runners, so both get a closer look.
 
 ## Game content and translations
 
@@ -117,13 +116,13 @@ explains.
 
 ## Pull requests
 
-Fork the repository, work on a branch and open the pull request against `main`. Keep it to one
+Fork the repository, work on a branch and open the pull request against `cb_main`. Keep it to one
 change, with a [conventional commit](https://www.conventionalcommits.org) title such as
 `fix(board): the seat sheet no longer swallows the first tap`, and say what was wrong, then what
 you changed. A change worth telling players about carries its [What's new](#whats-new) line. For a UI change, attach before and after screenshots to the pull request rather than
 committing them. The [template](.github/pull_request_template.md) walks you through it.
 
-Bugs and ideas go through the [issue forms](https://github.com/btroussel/botcgrimoire/issues/new/choose).
+Bugs and ideas go through the [issue forms](https://github.com/cyclingbyte/botcgrimoire/issues/new/choose).
 Report a security issue privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License

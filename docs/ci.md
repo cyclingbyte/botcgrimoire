@@ -4,7 +4,7 @@ What the checks cover, what they miss, and how the site is served.
 
 ## Current checks
 
-The [workflow](../.github/workflows/ci.yml) runs on every pull request, on every push to `main`
+The [workflow](../.github/workflows/ci.yml) runs on every pull request, on every push to `cb_main` or `main`
 that changes more than Markdown or the license, and when started by hand. It uses the Node version
 in [.nvmrc](../.nvmrc) and a clean install. `npm run verify` runs the lot:
 
@@ -95,9 +95,10 @@ To go back, check out an earlier commit that has `compose.yaml` and run
 `docker compose up -d --build`. Switch back to the branch before the next update, since `git pull`
 does nothing on a checked-out commit.
 
-The first time, the domain's DNS must point at the server, and `.env` (from
-[.env.example](../.env.example)) names Traefik's network, HTTPS entrypoint and certificate
-resolver where they differ from the defaults in [compose.yaml](../compose.yaml). Redirecting
+The first time, the domain's DNS must point at the server, and `.env`, copied from
+[.env.example](../.env.example), must name the site in `DOMAIN`, which has no default. It also
+names Traefik's network and certificate resolver where they differ from the defaults in
+[compose.yaml](../compose.yaml). Redirecting
 plain HTTP to HTTPS is Traefik's own setting. The [Dockerfile](../Dockerfile) runs no package's
 install script, and the running image holds the exported site and the bundled server alone.
 

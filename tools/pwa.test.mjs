@@ -101,7 +101,7 @@ test('manifest and every static page carry installation metadata', async () => {
 })
 
 test('exported HTML exposes every language\'s Home to search and excludes working screens', async () => {
-  const site = 'https://botcgrimoire.com'
+  const site = 'https://botcgrim.cyclingbyte.de'
   // English is the root; every other locale folder has its Home at its tag in lower case.
   const languages = await readdir(new URL('../src/content/locales/', import.meta.url))
   const homeFiles = languages.map((l) => (l === 'en' ? 'index.html' : `${l.toLowerCase()}.html`))
@@ -118,7 +118,7 @@ test('exported HTML exposes every language\'s Home to search and excludes workin
     assert.match(head, /name="description" content="[^"]+"/, file)
     const home = homeFiles.includes(file)
     assert.match(head, new RegExp(`name="robots" content="${home ? 'index' : 'noindex'}, follow"`), file)
-    assert.match(head, /property="og:image" content="https:\/\/botcgrimoire.com\/share.jpg"/, file)
+    assert.match(head, /property="og:image" content="https:\/\/botcgrim.cyclingbyte.de\/share.jpg"/, file)
     assert.match(head, /name="twitter:card" content="summary_large_image"/, file)
     if (!home) {
       assert.doesNotMatch(head, /rel="canonical"|hrefLang/, file)
@@ -170,7 +170,7 @@ test('exported HTML exposes every language\'s Home to search and excludes workin
   const robots = await readFile(new URL('robots.txt', root), 'utf8')
   assert.match(robots, /Allow: \//)
   assert.doesNotMatch(robots, /^Disallow:/m)
-  assert.match(robots, /Sitemap: https:\/\/botcgrimoire.com\/sitemap.xml/)
+  assert.match(robots, /Sitemap: https:\/\/botcgrim.cyclingbyte.de\/sitemap.xml/)
   const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8')
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), [...homes.keys()].sort())
   const { width, height } = await sharp(await readFile(new URL('share.jpg', root))).metadata()

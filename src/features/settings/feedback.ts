@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react'
 import type { Locale, Translate } from '../../content'
 import { browserName, isInstalled, watchBuildVersion } from '../../store'
 
-export const contactAddress = 'contact@botcgrimoire.com'
-export const repository = 'https://github.com/btroussel/botcgrimoire'
+export const contactAddress = 'botcgrim@cyclingbyte.de'
+export const repository = 'https://github.com/cyclingbyte/botcgrimoire'
 
 // What the device says about itself when the person writes.
 export interface Device {

@@ -9,10 +9,10 @@ body:
 
         - Automating characters: resolving abilities, filtering targets, working out information, automatic deaths, expiring reminders or detecting a winner.
         - Ads, payments, donations or sponsorship.
-        - An app store version. The app installs from the browser.
+        - A second, native version of the app. The Android app is the web app inside Capacitor.
         - Anything that could pass for an official product of The Pandemonium Institute.
 
-        [CONTRIBUTING](https://github.com/btroussel/botcgrimoire/blob/main/CONTRIBUTING.md#what-fits) explains why.
+        [CONTRIBUTING](https://github.com/cyclingbyte/botcgrimoire/blob/HEAD/CONTRIBUTING.md#what-fits) explains why.
   - type: textarea
     id: problem
     attributes:

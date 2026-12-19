@@ -5,11 +5,6 @@ import { focusRing, motion, palette, radius } from './theme'
 // The official shop, where the support copy sends players for a physical Grimoire.
 export const shop = 'https://bloodontheclocktower.com/pages/buy'
 
-// Where someone who wants to can tip the developer. Only in Settings' About group, after the shop
-// line and smaller than it: there for whoever looks, never asked for, never in a game. The same
-// address is in .github/FUNDING.yml and the README.
-export const tip = 'https://ko-fi.com/btroussel'
-
 // The links sit inside their sentences, so each language places them where its grammar wants.
 export const withLink = (sentence: string, link: ReactNode) => {
   const [before, after] = sentence.split('{link}')

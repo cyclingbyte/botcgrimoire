@@ -56,7 +56,7 @@ The app counts nothing and sends nothing on its own ([PRIVACY.md](PRIVACY.md)). 
 counting or analytics.
 
 The site is served by the Node server in `server/` ([docs/ci.md](docs/ci.md#serving)); nothing
-deploys from CI. `main` takes changes only through
+deploys from CI. `cb_main`, the default branch, takes changes only through
 pull requests: merge one only when the developer asks or approves. On your own working branch,
 commit the files you changed and push freely.
 

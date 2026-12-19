@@ -218,10 +218,9 @@ opens the mail app. Copying the address and opening the bug form have separate t
 below it. Group headings sit one level below the page title for
 screen readers.
 
-About keeps the physical Grimoire and coffee side by side even on a narrow phone. Each drawing
-and its underlined label form one link. The page turns and steam rises once when the drawings
-come into view. Hovering or focusing either link replays its animation. Both stay still with
-reduced motion. Credits opens a drawer with the ownership notice.
+In About, the physical Grimoire's drawing and its underlined label form one link. The page turns
+once when the drawing comes into view. Hovering or focusing the link replays it. It stays still
+with reduced motion. Credits opens a drawer with the ownership notice.
 [App](app.md#attribution) owns what About says.
 
 ## Setup

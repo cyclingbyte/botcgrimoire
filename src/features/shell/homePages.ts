@@ -1,10 +1,11 @@
 // Each language has its own copy of Home at its own address, because search engines read the
 // exported page. English keeps the root; the live app then applies the saved preference.
 import type { Locale } from '../../content'
+import { siteOrigin } from '../../store/server'
 import { homePath } from '../../ui/homePath'
 import { locales } from '../../content'
 
-export const site = 'https://botcgrimoire.com'
+export const site = siteOrigin
 
 // The path segment of every Home but the root, one exported page each.
 export const languageHomes: readonly string[] = locales.filter((l) => l !== 'en').map((l) => homePath(l).slice(1))

@@ -232,10 +232,10 @@ describe('importText', () => {
     })
     try {
       site(new Response(text))
-      expect(await importLink('https://botcgrimoire.com/scripts#s=K7M2XQ9R')).toEqual(importText(text))
-      expect(await importLink('Our next game: https://botcgrimoire.com/scripts#s=K7M2XQ9R. See you there')).toEqual(importText(text))
+      expect(await importLink('https://botcgrim.cyclingbyte.de/scripts#s=K7M2XQ9R')).toEqual(importText(text))
+      expect(await importLink('Our next game: https://botcgrim.cyclingbyte.de/scripts#s=K7M2XQ9R. See you there')).toEqual(importText(text))
       expect(asked).toEqual(['/api/scripts/K7M2XQ9R', '/api/scripts/K7M2XQ9R'])
-      const link = 'https://botcgrimoire.com/scripts#s=K7M2XQ9R'
+      const link = 'https://botcgrim.cyclingbyte.de/scripts#s=K7M2XQ9R'
       site(new Response(null, { status: 404 }))
       expect(await importLink(link)).toBe('gone')
       site(new TypeError('offline'))

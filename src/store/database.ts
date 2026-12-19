@@ -7,7 +7,7 @@
 // request. Left to itself a transaction commits only after the page has heard that its last
 // request succeeded, and a page being reloaded or closed is gone before then, which drops a write
 // made in its last moments.
-// Not 'botc-grimoire': the app this one replaced at botcgrimoire.com left a database of that
+// Not 'botc-grimoire': an app this one once replaced left a database of that
 // name, at another version and with other stores, in returning browsers.
 const DB_NAME = 'botcgrimoire'
 const DB_VERSION = 1

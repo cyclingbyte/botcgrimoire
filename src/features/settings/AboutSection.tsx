@@ -8,10 +8,10 @@ import { Drawer } from '../../ui/Drawer'
 import { Icon } from '../../ui/icons'
 import { useReducedMotion } from '../../ui/motion'
 import { SectionTitle } from '../../ui/Section'
-import { shop, TextLink, tip } from '../../ui/TextLink'
+import { shop, TextLink } from '../../ui/TextLink'
 import { focusRing, font, palette, radius, space, touch, type } from '../../ui/theme'
 import { repository } from './feedback'
-import { Coffee, PhysicalGrimoire } from './SupportArt'
+import { PhysicalGrimoire } from './SupportArt'
 
 const play = (container: Element) => {
   for (const part of container.querySelectorAll<SVGAnimationElement>('animate, animateTransform')) part.beginElement?.()
@@ -25,7 +25,7 @@ export const AboutSection = ({ t, version }: { readonly t: Translate; readonly v
     if (!reduced) play(event.currentTarget)
   }
 
-  // On a phone the first tap opens another tab, so play once when both drawings come into view.
+  // On a phone the first tap opens another tab, so play once when the drawing comes into view.
   useEffect(() => {
     if (reduced || !links.current || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(([entry]) => {
@@ -53,12 +53,6 @@ export const AboutSection = ({ t, version }: { readonly t: Translate; readonly v
             <TextLink href={shop} external surface="paper">
               <PhysicalGrimoire key={String(reduced)} />
               <span>{t('common.buyPhysicalGrimoire')}</span>
-            </TextLink>
-          </div>
-          <div onPointerEnter={replay} onFocus={replay}>
-            <TextLink href={tip} external surface="paper">
-              <Coffee key={String(reduced)} />
-              <span>{t('common.buyCoffee')}</span>
             </TextLink>
           </div>
         </div>
@@ -108,12 +102,7 @@ const css = `
 }
 .settings-credits:focus-visible { outline: ${focusRing.width}px solid ${palette.ink}; outline-offset: ${focusRing.offset}px; }
 .settings-support {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: center;
-  width: 100%; max-width: 440px; justify-self: center; position: relative; margin-bottom: ${space.xs}px;
-}
-.settings-support::after {
-  content: ''; pointer-events: none; position: absolute; inset: 9% auto 5% 50%;
-  width: 1px; background: ${palette.parchmentShade};
+  align-self: center; width: 100%; max-width: 220px; justify-self: center; margin-bottom: ${space.xs}px;
 }
 .settings-support .grimoire-link {
   display: grid; grid-template-rows: 93px 1fr; gap: ${space.sm}px; justify-items: center;
@@ -122,9 +111,6 @@ const css = `
 }
 .settings-support svg { width: 104px; max-width: 100%; align-self: end; filter: drop-shadow(0 1px 1px #49232622); }
 .settings-support span { max-width: 146px; }
-.settings-support > :last-child .grimoire-link { font: 15px/21px ${font.body.regular}; }
-.settings-support > :last-child svg { width: 86px; }
-.settings-support > :last-child span { max-width: 128px; }
 .settings-source a {
   display: flex; align-items: center; gap: ${space.xs}px; min-height: ${touch}px;
   color: ${palette.wine}; font: 14px/18px ${font.body.regular};

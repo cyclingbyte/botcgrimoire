@@ -33,7 +33,7 @@ const withHomebrew = (image?: Homebrew['image']): CustomScript => ({
 // The link the app made before the site kept scripts: the file, raw deflate, base64url.
 const fragmentOf = (items: unknown): string => linkKey + deflateRawSync(Buffer.from(JSON.stringify(items))).toString('base64url')
 
-const readBack = async (fragment: string) => JSON.parse((await linkedScriptText(`https://botcgrimoire.com/scripts${fragment}`))!)
+const readBack = async (fragment: string) => JSON.parse((await linkedScriptText(`https://botcgrim.cyclingbyte.de/scripts${fragment}`))!)
 
 describe('a script in a link', () => {
   test('an official script comes back as the same file', async () => {
@@ -67,7 +67,7 @@ describe('a script in a link', () => {
     const fragment = fragmentOf(official.items)
     expect(await linkedScriptText(fragment)).toBe(JSON.stringify(official.items))
     expect(await linkedScriptText(`  http://localhost:8081/scripts${fragment}\n`)).toBe(JSON.stringify(official.items))
-    expect(await linkedScriptText(`Try this one: https://botcgrimoire.com/scripts${fragment}. See you Friday`)).toBe(JSON.stringify(official.items))
+    expect(await linkedScriptText(`Try this one: https://botcgrim.cyclingbyte.de/scripts${fragment}. See you Friday`)).toBe(JSON.stringify(official.items))
   })
 
   test('a link that inflates past any script is refused', async () => {
@@ -77,7 +77,7 @@ describe('a script in a link', () => {
   })
 
   test('a link without a script reads as nothing, and one cut short rejects', async () => {
-    expect(await linkedScriptText('https://botcgrimoire.com/scripts')).toBeUndefined()
+    expect(await linkedScriptText('https://botcgrim.cyclingbyte.de/scripts')).toBeUndefined()
     expect(await linkedScriptText('')).toBeUndefined()
     const fragment = fragmentOf(official.items)
     await expect(linkedScriptText(fragment.slice(0, fragment.length / 2))).rejects.toThrow()

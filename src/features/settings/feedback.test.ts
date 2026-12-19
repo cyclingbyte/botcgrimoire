@@ -16,7 +16,7 @@ const mail = (link: string) => {
 describe('feedback', () => {
   test('the email leaves room to write on top and puts the device on one line below, in the app language', () => {
     const { to, subject, body } = mail(feedbackMail(fr, phone))
-    expect(to).toBe('contact@botcgrimoire.com')
+    expect(to).toBe('botcgrim@cyclingbyte.de')
     expect(subject).toBe('Retour sur BotC Grimoire')
     expect(body.split('\r\n')).toEqual(['', '', '', '-- ', 'Version 64d1dcc · fr · Safari 18, iOS · 390×844 · appli installée'])
   })
@@ -38,6 +38,6 @@ describe('feedback', () => {
     const form = readFileSync(new URL('../../../.github/ISSUE_TEMPLATE/bug_report.yml', import.meta.url), 'utf8')
     for (const id of ['version', 'device', 'language']) expect(form).toMatch(new RegExp(`^    id: ${id}$`, 'm'))
     // Before the page is live it is the plain form, as the export drew it.
-    expect(bugReport()).toBe('https://github.com/btroussel/botcgrimoire/issues/new?template=bug_report.yml')
+    expect(bugReport()).toBe('https://github.com/cyclingbyte/botcgrimoire/issues/new?template=bug_report.yml')
   })
 })

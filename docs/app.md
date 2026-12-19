@@ -535,8 +535,7 @@ MIT license covers the app's code and excludes official game content. About link
 source repository on GitHub, even before the app knows its version.
 The search text calls it an unofficial grimoire for games at a table, never a free app, so it
 never reads as an alternative to the official one, and nothing mentions a price. About invites
-players to buy a physical Grimoire from the official shop. A smaller link beside it lets players
-buy the developer a coffee on Ko-fi. The coffee link appears only here and never during a game.
+players to buy a physical Grimoire from the official shop. The app asks for no tip or donation.
 The contact address belongs to Feedback, apart from the notice that names The Pandemonium
 Institute, so nobody takes it for theirs. [UI](ui.md#settings) owns the presentation.
 

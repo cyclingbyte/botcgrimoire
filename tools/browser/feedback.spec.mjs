@@ -31,7 +31,7 @@ test('someone who has played finds Feedback on Home, writes from Settings and re
   const mail = mailTo(page)
   await page.getByRole('button', { name: 'Send feedback', exact: true }).tap()
   const url = new URL(await mail)
-  expect(url.pathname).toBe('contact@botcgrimoire.com')
+  expect(url.pathname).toBe('botcgrim@cyclingbyte.de')
   expect(url.searchParams.get('subject')).toBe('BotC Grimoire feedback')
   const body = url.searchParams.get('body').split('\r\n')
   expect(body.slice(0, 4)).toEqual(['', '', '', '-- '])
@@ -40,10 +40,10 @@ test('someone who has played finds Feedback on Home, writes from Settings and re
 
   await page.getByRole('button', { name: 'Copy the address', exact: true }).tap()
   await expect(page.getByRole('button', { name: 'Address copied', exact: true })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contact@botcgrimoire.com')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('botcgrim@cyclingbyte.de')
 
   const form = new URL(await page.getByRole('link', { name: 'Report a bug on GitHub', exact: true }).getAttribute('href'))
-  expect(form.origin + form.pathname).toBe('https://github.com/btroussel/botcgrimoire/issues/new')
+  expect(form.origin + form.pathname).toBe('https://github.com/cyclingbyte/botcgrimoire/issues/new')
   expect(form.searchParams.get('template')).toBe('bug_report.yml')
   expect(form.searchParams.get('device')).toMatch(/^Browser tab, 412 x 915, Chrome \d+/)
   expect(form.searchParams.get('language')).toBe('English')

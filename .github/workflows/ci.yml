@@ -1,4 +1,5 @@
-# Checks every pull request and every push to main. Nothing is deployed from here (docs/ci.md).
+# Checks every pull request and every push to cb_main or main. Nothing is deployed from here
+# (docs/ci.md).
 name: CI
 
 on:
@@ -8,7 +9,7 @@ on:
   # A push that changes only Markdown or the license changes nothing the app bundles, and its pull
   # request already ran the checks.
   push:
-    branches: [main]
+    branches: [cb_main, main]
     paths-ignore:
       - '**.md'
       - LICENSE

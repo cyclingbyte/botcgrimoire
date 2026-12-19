@@ -12,8 +12,8 @@ describe('a short link\'s code', () => {
   })
 
   test('is read from a link, wherever the link stands', () => {
-    expect(shortLinkCode(`https://botcgrimoire.com${shortLinkPath('K7M2XQ9R')}`)).toBe('K7M2XQ9R')
-    expect(shortLinkCode('Here it is: https://botcgrimoire.com/scripts#s=k7m2xq9r.')).toBe('K7M2XQ9R')
+    expect(shortLinkCode(`https://botcgrim.cyclingbyte.de${shortLinkPath('K7M2XQ9R')}`)).toBe('K7M2XQ9R')
+    expect(shortLinkCode('Here it is: https://botcgrim.cyclingbyte.de/scripts#s=k7m2xq9r.')).toBe('K7M2XQ9R')
     expect(shortLinkCode('#s=K7M2XQ9R')).toBe('K7M2XQ9R')
   })
 
@@ -21,10 +21,10 @@ describe('a short link\'s code', () => {
     expect(shortLinkCode('')).toBeUndefined()
     expect(shortLinkCode('not a script')).toBeUndefined()
     expect(shortLinkCode('K7M2XQ9R')).toBeUndefined()
-    expect(shortLinkCode('https://botcgrimoire.com/scripts#s=K7M2XQ9RR')).toBeUndefined()
-    expect(shortLinkCode('https://botcgrimoire.com/scripts#s=K7M2XQ9O')).toBeUndefined()
-    expect(shortLinkCode('https://botcgrimoire.com/scripts#s=K7M2')).toBeUndefined()
-    expect(shortLinkCode('https://botcgrimoire.com/scripts#script=K7M2XQ9R')).toBeUndefined()
+    expect(shortLinkCode('https://botcgrim.cyclingbyte.de/scripts#s=K7M2XQ9RR')).toBeUndefined()
+    expect(shortLinkCode('https://botcgrim.cyclingbyte.de/scripts#s=K7M2XQ9O')).toBeUndefined()
+    expect(shortLinkCode('https://botcgrim.cyclingbyte.de/scripts#s=K7M2')).toBeUndefined()
+    expect(shortLinkCode('https://botcgrim.cyclingbyte.de/scripts#script=K7M2XQ9R')).toBeUndefined()
     expect(shortLinkCode('https://example.com/K7M2XQ9R')).toBeUndefined()
   })
 })

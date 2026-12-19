@@ -5,7 +5,7 @@ BotC Grimoire is a digital grimoire for
 character tokens, reminders and night order on one phone or tablet. You resolve abilities,
 decide who dies and call the winner. The app records your choices.
 
-Open [botcgrimoire.com](https://botcgrimoire.com) in your browser or
+Open [botcgrim.cyclingbyte.de](https://botcgrim.cyclingbyte.de) in your browser or
 [install it for offline play](#playing-offline). You don't need an account.
 
 This free, non-commercial fan project is unofficial. It is not affiliated with or endorsed by
@@ -15,7 +15,7 @@ The Pandemonium Institute.
 
 ![Night 2 of Trouble Brewing with ten players around the bell tower and the night order open on the right](public/share.jpg)
 
-In [Settings](https://botcgrimoire.com/settings), choose The village, The bell tower
+In [Settings](https://botcgrim.cyclingbyte.de/settings), choose The village, The bell tower
 (shown above) or The woodland. The same theme appears on Home, menus and the board.
 You can turn background animations off while keeping the illustration.
 
@@ -45,7 +45,7 @@ it, as [PRIVACY.md](PRIVACY.md) says.
 
 ## Contributing
 
-Found a bug or have an idea? [Open an issue](https://github.com/btroussel/botcgrimoire/issues/new/choose).
+Found a bug or have an idea? [Open an issue](https://github.com/cyclingbyte/botcgrimoire/issues/new/choose).
 Pull requests are welcome too. A few easy ways in:
 
 - Fix or improve the app's text in your language, in `src/content/locales/`. Character names and
@@ -110,5 +110,7 @@ which is why this project stays free, non-commercial and clearly unofficial.
 
 BotC Grimoire is a fan project built in spare time. The best way to support Blood on the Clocktower is to
 [buy a physical Grimoire](https://bloodontheclocktower.com/pages/buy) from The Pandemonium
-Institute. If you would also like to thank the developer of this app, you can
-[buy them a coffee on Ko-fi](https://ko-fi.com/btroussel). Nothing in the app depends on it.
+Institute.
+
+This is a fork of [btroussel/botcgrimoire](https://github.com/btroussel/botcgrimoire), which wrote
+the app.
