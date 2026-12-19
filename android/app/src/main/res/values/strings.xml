@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BOTC Grimoire</string>
+    <string name="title_activity_main">BOTC Grimoire</string>
+    <string name="package_name">de.cyclingbyte.botcgrim</string>
+    <string name="custom_url_scheme">de.cyclingbyte.botcgrim</string>
+</resources>
