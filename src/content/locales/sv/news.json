@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Appen skickar inte längre användningsstatistik, och Inställningar har inte längre ett reglage för det.",
   "2026-12-18.better.scriptHandoff": "Ett manus som skickas tillbaka från din andra telefon eller surfplatta kan nu ersätta det sparade med samma namn, och manusredigeraren har också Dela.",
   "2026-12-17.new.firstNightSetup": "Efter utdelningen visar fönstret Förberedelse demonens bluffar och den första nattens påminnelser: tryck på en och sedan på platsen den ska ligga på.",
   "2026-12-17.new.bagShuffle": "Fyll påsen har nu också en slumpknapp: den väljer påsens roller som Slumpa på bladet för nytt spel.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Tryck på ett namn i nattordningen för att hitta spelarens plats. Håll muspekaren över en roll för att markera spelarna som har den.",
   "2026-12-12.better.voter": "Vid rösträkningen syns vem som står på tur att rösta. Dubbelpilen avslutar omröstningen i förtid.",
   "2026-12-12.fix.backup": "När du importerar en säkerhetskopia sparas ändringar från andra fönster. Ett skadat spelarnamn blockerar inte längre historiken.",
-  "2026-12-12.fix.usageTabs": "Om du har stängt av användningsstatistiken förblir den avstängd när du ändrar en inställning på en annan flik.",
   "2026-12-12.better.scriptDraft": "Du kan spara ett manus utan roller.",
   "2026-12-12.better.drawBag": "Spelarna kan skaka telefonen för att blanda brickorna och sedan trycka på en bricka eller dra ut den ur påsen.",
   "2026-12-12.better.nominations": "En pekande hand visar vem som nominerade och en silhuett vem som blev nominerad. I liggande läge flyttas omröstningen under brickorna om det är ont om plats.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Byn syns på startskärmen. På mobilen används hela skärmens bredd när du läser och redigerar manus.",
   "2026-12-09.new.tour": "I ditt första spel visar en kort rundtur brädets dolda gester.",
   "2026-12-08.new.arrangeMenu": "Ordna platserna: ett tryck på en plats öppnar dess meny, för att byta roll med en annan spelare, byta namn på platsen eller ta bort den.",
-  "2026-12-08.new.usageCounts": "Appen skickar nu anonym användningsstatistik för att bli bättre, men aldrig namn, anteckningar eller något du skriver. Du kan stänga av det i Inställningar.",
   "2026-12-06.new.shareTown": "Dela byn: spelarna följer spelet i sin egen mobil med en kod eller QR-kod. Var och en tar en plats och ser bara sin egen spelbricka.",
   "2026-12-06.new.joinTown": "Gå med i en by från Hem: skriv koden som Berättarens skärm visar.",
   "2026-12-06.new.playerEye": "I en spelares mobil öppnar ögat ett tomt kort, för att visa Berättaren en karaktär eller några ord.",

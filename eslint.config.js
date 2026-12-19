@@ -35,7 +35,7 @@ const layering = Object.entries(layers).map(([layer, banned]) => ({
 
 module.exports = defineConfig([
   expoConfig,
-  { ignores: ['dist/*', '.expo/*', '.claude/**', '.wrangler/**', 'test-results/**', 'src/content/generated/*'] },
+  { ignores: ['android/**', 'dist/*', '.expo/*', '.claude/**', '.wrangler/**', 'test-results/**', 'src/content/generated/*'] },
   {
     files: ['tools/**/*.mjs', '*.config.js', '*.config.mts'],
     languageOptions: {

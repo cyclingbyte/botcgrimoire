@@ -13,7 +13,6 @@ export interface Settings {
   readonly printStyle?: typeof printStyles[number]
   readonly printBorder?: typeof printBorders[number]
   readonly printBack?: typeof printBacks[number]
-  readonly usage?: boolean // send the anonymous usage counts; unset follows the browser (usageOn)
   readonly hints?: Hints // the board's tour, once the person has seen a step of it
 }
 
@@ -29,15 +28,6 @@ const hintsOf = (raw: unknown): Hints | undefined => {
   return { seen: seen.filter((step): step is string => typeof step === 'string') }
 }
 const withHints = (hints: Hints | undefined): { readonly hints?: Hints } => hints ? { hints } : {}
-
-// The usage counts are on unless the person said otherwise, here or in their browser: Global
-// Privacy Control or Do Not Track turns the default off, and a choice made in Settings wins.
-export const usageOn = (settings: Pick<Settings, 'usage'>): boolean => {
-  if (settings.usage !== undefined) return settings.usage
-  if (typeof navigator === 'undefined') return false
-  const signals = navigator as { readonly globalPrivacyControl?: unknown; readonly doNotTrack?: unknown }
-  return signals.globalPrivacyControl !== true && signals.doNotTrack !== '1'
-}
 
 // The bundled locale for a browser language tag: the exact tag, else the same language. Spanish
 // from anywhere but Spain reads the Latin American translation, and Norwegian reads Bokmål.
@@ -85,8 +75,6 @@ export const withDefaults = (partial: SavedSettings | undefined, page?: Locale):
   ...(partial?.printStyle && printStyles.includes(partial.printStyle) ? { printStyle: partial.printStyle } : {}),
   ...(partial?.printBorder && printBorders.includes(partial.printBorder) ? { printBorder: partial.printBorder } : {}),
   ...(partial?.printBack && printBacks.includes(partial.printBack) ? { printBack: partial.printBack } : {}),
-  // Only a choice the person made is kept, so the browser's signal still decides until then.
-  ...(typeof partial?.usage === 'boolean' ? { usage: partial.usage } : {}),
   // A record of an unexpected shape reads as none, so the tour plays again rather than breaks.
   ...withHints(hintsOf(partial?.hints)),
 })

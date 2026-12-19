@@ -12,7 +12,7 @@ import type { BoardColour, Script, Translate } from '../../content'
 import { scriptName } from '../../content'
 import type { SeatId } from '../../engine'
 import type { GameId } from '../../store'
-import { countUse, townJoined, useStore } from '../../store'
+import { useStore } from '../../store'
 import { isWeb } from '../../store/browser'
 import { elapsedClockStart, elapsedPlayTime, gameClock } from '../../store/gameTiming'
 import { readOpenBallot, watchOpenBallot } from '../../store/openBallot'
@@ -92,8 +92,6 @@ export const useTownShare = (id: GameId): TownShare => {
   useEffect(() => { latest.current = { make, owns, script, seats } }, [make, owns, script, seats])
   const sent = useRef<{ town?: string; script?: Script; owns: Map<string, string> }>({ owns: new Map() })
   const connection = useRef<TownConnection | undefined>(undefined)
-  // Whether another screen has followed this town, for the usage counts, which count it once.
-  const joined = useRef(false)
 
   const hello = useCallback((secret: string): HostMessage[] => {
     const { make, owns, script, seats } = latest.current
@@ -118,10 +116,6 @@ export const useTownShare = (id: GameId): TownShare => {
     const link = connectTown(town.code, () => hello(town.secret), message => {
       if (message.t === 'presence') {
         setPresence({ watching: message.watching, seats: message.seats })
-        if (message.watching > 0 && !joined.current) {
-          joined.current = true
-          townJoined(id)
-        }
       }
       // The code is another device's: share under a new one.
       if (message.t === 'refused') setTown(startHostedTown(id))
@@ -204,7 +198,6 @@ export const useTownShare = (id: GameId): TownShare => {
 
   const start = useCallback(() => setTown(readHostedTown(id) ?? startHostedTown(id)), [id])
   const stop = useCallback(() => {
-    countUse('town.stop', id)
     connection.current?.send({ t: 'close' })
     forgetHostedTown(id)
     setTown(undefined)

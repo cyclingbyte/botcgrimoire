@@ -13,7 +13,6 @@ import { AboutSection } from './AboutSection'
 import { BoardAppearance } from './BoardAppearance'
 import { useBuildVersion } from './feedback'
 import { FeedbackSection } from './FeedbackSection'
-import { UsageSection } from './UsageSection'
 import type { SettingsView } from './useSettings'
 import { useSettings } from './useSettings'
 
@@ -40,9 +39,6 @@ export const SettingsScreen = () => {
                 <FeedbackSection t={t} locale={s.locale} languageName={languageName} version={version} />
               </Section>
             </View>
-            <Section label={t('common.usageCounts')}>
-              <UsageSection t={t} on={s.usage} onChange={s.setUsage} />
-            </Section>
           </View>
         </div>
         <AboutSection t={t} version={version} />

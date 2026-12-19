@@ -71,9 +71,6 @@
   "feedbackSubject": "Retour sur BotC Grimoire",
   "feedbackInstalled": "appli installée",
   "version": "Version {version}",
-  "usageCounts": "Statistiques d'usage",
-  "usageSwitch": "Envoyer des statistiques",
-  "usageBody": "Ces statistiques d'usage anonymes aident à améliorer l'appli. Aucune donnée personnelle n'est collectée : ni noms, ni notes.",
   "notFoundTitle": "Page introuvable",
   "notFound": "Rien à cette adresse. Vos parties et vos scripts sont sur l'accueil."
 }

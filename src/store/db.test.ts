@@ -9,7 +9,6 @@ import {
   getGame,
   getSettings,
   putSettings,
-  updateUsage,
   importGame,
   listGames,
   loadInitial,
@@ -246,10 +245,10 @@ describe('import', () => {
 test('a new theme replaces an older independent scene, even after an unrelated write', async () => {
   const legacy = { locale: 'fr', boardScene: 'woodland', boardMotion: false } as const
   await putSettings(legacy)
-  await putSettings({ usage: false })
+  await putSettings({ printStyle: 'dial' })
   expect(await getSettings()).toMatchObject(legacy)
   await putSettings({ boardColour: 'midnight' })
-  expect(await getSettings()).toEqual({ locale: 'fr', boardColour: 'midnight', boardMotion: false, usage: false })
+  expect(await getSettings()).toEqual({ locale: 'fr', boardColour: 'midnight', boardMotion: false, printStyle: 'dial' })
 })
 
 test('the theme preference survives closing and reopening the database', async () => {
@@ -276,18 +275,15 @@ test('loadInitial reads settings, games and drafts in one pass and purges expire
 })
 
 test('a late first visit cannot replace the language picked in another window', async () => {
-  await putSettings({ usage: false })
+  await putSettings({ printStyle: 'dial' })
   await putSettings({ locale: 'fr' }, { ifLocale: undefined })
   await putSettings({ locale: 'en' }, { ifLocale: undefined })
-  expect(await getSettings()).toEqual({ locale: 'fr', usage: false })
+  expect(await getSettings()).toEqual({ locale: 'fr', printStyle: 'dial' })
 })
 
-test('another window changing its language keeps the opt-out and other preferences', async () => {
+test('another window changing its language keeps the other preferences', async () => {
   await putSettings({ locale: 'en', boardColour: 'forest' })
-  await putSettings({ usage: false })
+  await putSettings({ printStyle: 'dial' })
   await Promise.all([putSettings({ locale: 'fr' }), putSettings({ boardMotion: false })])
-  expect(await getSettings()).toEqual({ locale: 'fr', boardColour: 'forest', usage: false, boardMotion: false })
-  expect(await updateUsage(() => 'counted')).toBeUndefined()
-  await putSettings({ usage: true })
-  expect(await updateUsage(() => 'counted')).toBe('counted')
+  expect(await getSettings()).toEqual({ locale: 'fr', boardColour: 'forest', printStyle: 'dial', boardMotion: false })
 })

@@ -71,9 +71,6 @@
   "feedbackSubject": "Comentaris sobre BotC Grimoire",
   "feedbackInstalled": "aplicació instal·lada",
   "version": "Versió {version}",
-  "usageCounts": "Estadístiques d’ús",
-  "usageSwitch": "Envia estadístiques",
-  "usageBody": "Aquestes estadístiques d’ús anònimes ajuden a millorar l’aplicació. No es recull cap dada personal: ni noms ni notes.",
   "notFoundTitle": "No s'ha trobat la pàgina",
   "notFound": "No hi ha res en aquesta adreça. Les teves partides i guions són a Inici."
 }

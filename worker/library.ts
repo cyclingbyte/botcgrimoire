@@ -233,13 +233,6 @@ export const remove = async (library: Library, code: string, key: string): Promi
   return { status: 204 }
 }
 
-// The admin's totals of the shelf: how many scripts it keeps and what they weigh, never which. The
-// Worker asks for them at an address of its own making. The public router hands the shelf only a
-// request for /api/scripts or one of its codes on the site's own host, so no request from outside
-// can carry this address.
-export const shelfStatsAddress = 'https://library.internal/stats'
-export const asksShelfStats = (request: Request): boolean => request.method === 'GET' && request.url === shelfStatsAddress
-
 // Once a day: every script nobody opened for ninety days goes, with the images only it used.
 export const purge = ({ shelf, now }: Library): number => {
   const gone = shelf.expired(now())

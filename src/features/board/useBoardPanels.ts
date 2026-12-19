@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { SeatId } from '../../engine'
-import { countInGame } from '../../store'
 import type { useBoardInteraction } from '../../ui/BoardInteraction'
 import { layerAbove } from '../../ui/focus'
 import type { ReferenceTab } from './ReferenceRail'
@@ -9,19 +8,15 @@ import type { useBoard } from './useBoard'
 
 const none: readonly SeatId[] = []
 
-// The script's characters or a night's order, opened beside the board by the Storyteller; the
-// night's own opening at dusk is not counted.
-const countReference = (tab: ReferenceTab) => countInGame(tab === 'characters' ? 'board.scriptSheet' : 'board.nightOrder')
-
 export const useBoardPanels = (b: ReturnType<typeof useBoard>, interaction: ReturnType<typeof useBoardInteraction>, openSetup: boolean) => {
   const [referenceTab, setReferenceTab] = useState<ReferenceTab | null>(null)
   const [phaseOpen, setPhaseOpen] = useState(openSetup)
   const closePhase = useCallback(() => setPhaseOpen(false), [])
   const lastReferenceTab = useRef<ReferenceTab>('characters')
   useEffect(() => { if (referenceTab) lastReferenceTab.current = referenceTab }, [referenceTab])
-  const openReference = useCallback(() => { countReference(lastReferenceTab.current); setReferenceTab(lastReferenceTab.current); setPhaseOpen(false) }, [])
+  const openReference = useCallback(() => { setReferenceTab(lastReferenceTab.current); setPhaseOpen(false) }, [])
   const closeReference = useCallback(() => setReferenceTab(null), [])
-  const changeReference = useCallback((tab: ReferenceTab | null) => { if (tab) countReference(tab); setReferenceTab(tab); setPhaseOpen(false) }, [])
+  const changeReference = useCallback((tab: ReferenceTab | null) => { setReferenceTab(tab); setPhaseOpen(false) }, [])
   const [hovered, setHovered] = useState<readonly SeatId[]>(none)
   const [located, setLocated] = useState<readonly SeatId[]>(none)
   const locator = useMemo(() => ({

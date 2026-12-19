@@ -213,10 +213,9 @@ together as wide panoramas, each in its own colours, with a check and an outline
 chosen one. Selecting a panorama updates the whole app immediately. Keep background motion
 as a separate switch. Reduced motion takes priority without changing the saved preference.
 
-On wide screens Feedback and Usage counts sit beside the themes. Feedback
+On wide screens Feedback sits beside the themes. Feedback
 opens the mail app. Copying the address and opening the bug form have separate touch targets
-below it. The Usage counts switch has a short label and one sentence in the body ink, since
-it is what the person is agreeing to. Group headings sit one level below the page title for
+below it. Group headings sit one level below the page title for
 screen readers.
 
 About keeps the physical Grimoire and coffee side by side even on a narrow phone. Each drawing

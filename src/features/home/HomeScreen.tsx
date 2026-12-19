@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import type { CharacterId } from '../../content'
 import { themes } from '../../content'
 import { communityArt } from '../../content/generated/art'
-import { countUse } from '../../store'
 import { artUri } from '../../ui/Art'
 import { Icon } from '../../ui/icons'
 import type { IconName } from '../../ui/icons'
@@ -119,7 +118,7 @@ export function HomeScreen() {
   const about = useRef<HTMLDialogElement>(null)
   const [nudge, setNudge] = useState(true)
   const [dealt, setDealt] = useState<number>()
-  const showAbout = () => { countUse('home.about'); about.current?.showModal() }
+  const showAbout = () => about.current?.showModal()
   const name = t('common.appName')
   const split = name.indexOf(' ')
   const resume = t('common.resumeGame')

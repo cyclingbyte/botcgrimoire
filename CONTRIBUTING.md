@@ -20,12 +20,9 @@ so a pull request that crosses one won't be merged.
 - Web only: the app installs from the browser, with no app store builds.
 - Clearly unofficial: nothing that could pass for a TPI product.
 - Offline and private: a game never needs the network, so no requests to other sites and no
-  external scripts. The app talks only to its own origin: to share the town or a script when the
-  Storyteller starts it, and to send the anonymous usage counts that [PRIVACY.md](PRIVACY.md)
-  lists, which never hold a name, a note or anything typed, and which Settings turns off.
-  Anything newly counted is a count or a range from a fixed list, added to
-  `src/store/usageProtocol.ts` and PRIVACY.md in the same pull request. A third-party analytics
-  tool, an identifier or a cookie won't be merged.
+  external scripts. The app talks only to its own origin, to share the town or a script when the
+  Storyteller starts it, as [PRIVACY.md](PRIVACY.md) says. Usage counting, analytics, an
+  identifier or a cookie won't be merged.
 
 Open an issue first for a bigger change, a new dependency, font or large image, or anything that
 touches the lockfile or `.github/workflows/`. Merging to `main` deploys the site, so those get a

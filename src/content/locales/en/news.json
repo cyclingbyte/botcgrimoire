@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "The app no longer sends usage counts, and Settings no longer has a switch for them.",
   "2026-12-18.better.scriptHandoff": "A script sent back from your other phone or tablet can now replace the saved one of the same name, and the script editor has Share too.",
   "2026-12-17.new.firstNightSetup": "After the deal, the Setup window shows the Demon's bluffs and the first night's reminders: tap one, then the seat it goes on.",
   "2026-12-17.new.bagShuffle": "Fill the bag has a shuffle button too: it picks characters at random for the bag, like Shuffle on the new game sheet.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Tap a player’s name in the night order to find their seat. With a mouse, hover over a row to highlight its players.",
   "2026-12-12.better.voter": "The count shows whose vote comes next. The double arrow ends the vote early.",
   "2026-12-12.fix.backup": "Importing a backup keeps changes made in another window. A damaged player name in a backup no longer blocks History.",
-  "2026-12-12.fix.usageTabs": "Changing a setting in another tab keeps usage counts off if you turned them off.",
   "2026-12-12.better.scriptDraft": "Save a script before adding any characters.",
   "2026-12-12.better.drawBag": "Players can shake the phone to mix the tokens, then tap a token or pull it out of the bag to see their character.",
   "2026-12-12.better.nominations": "A pointing hand marks who nominated and a silhouette marks the nominee. In landscape, the vote moves below the seats if it would cover a player.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "The town now appears on Home. On a phone, scripts and the script editor use the full width of the screen.",
   "2026-12-09.new.tour": "On your first game, a short tour points out the board's hidden gestures.",
   "2026-12-08.new.arrangeMenu": "Arrange the seats: a tap on a seat opens its menu, to swap characters with another player, rename the seat or remove it.",
-  "2026-12-08.new.usageCounts": "The app now sends anonymous usage counts to help improve it, never names, notes or anything typed. A switch in Settings turns it off.",
   "2026-12-06.new.shareTown": "Share the town: players follow the game on their own phone from a code or a QR code. Each player takes one seat and sees only their own token.",
   "2026-12-06.new.joinTown": "Join a town from Home: type the code the Storyteller's screen shows.",
   "2026-12-06.new.playerEye": "On a player's phone, the eye opens a blank card, to show a character or a few words to the Storyteller.",

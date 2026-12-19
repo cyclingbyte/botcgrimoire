@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Die App sendet keine Nutzungszahlen mehr, und in den Einstellungen gibt es den Schalter dafür nicht mehr.",
   "2026-12-18.better.scriptHandoff": "Ein Skript, das von deinem anderen Handy oder Tablet zurückkommt, kann jetzt das gespeicherte mit demselben Namen ersetzen, und der Skript-Editor kann auch teilen.",
   "2026-12-17.new.firstNightSetup": "Nach dem Austeilen zeigt das Fenster Aufbau die Bluffs des Dämons und die Erinnerungen der ersten Nacht: Tippe eine an, dann den Platz, auf den sie kommt.",
   "2026-12-17.new.bagShuffle": "Beutel füllen hat jetzt auch einen Zufallsknopf: Er wählt die Charaktere für den Beutel wie Zufällig beim Anlegen einer neuen Partie.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Tippe in der Nachtreihenfolge auf einen Namen, um den Platz zu finden. Mit der Maus über einer Rolle siehst du die zugehörigen Plätze.",
   "2026-12-12.better.voter": "Beim Zählen siehst du, wer gerade abstimmt. Der Doppelpfeil beendet die Abstimmung vorzeitig.",
   "2026-12-12.fix.backup": "Beim Import bleiben Änderungen aus anderen Fenstern erhalten. Ein beschädigter Spielername in der Sicherung blockiert den Verlauf nicht mehr.",
-  "2026-12-12.fix.usageTabs": "Wenn du die Nutzungszahlen deaktivierst, bleiben sie auch bei Änderungen in einem anderen Tab aus.",
   "2026-12-12.better.scriptDraft": "Du kannst ein Skript ohne Charaktere speichern.",
   "2026-12-12.better.drawBag": "Spieler können das Handy zum Mischen schütteln und dann ein Plättchen antippen oder herausziehen.",
   "2026-12-12.better.nominations": "Eine Hand zeigt, wer nominiert hat, eine Silhouette, wer nominiert wurde. Im Querformat rückt die Abstimmungsleiste bei Platzmangel unter die Plättchen.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Die Startseite zeigt das Dorf. Auf dem Handy nutzen Skripte und der Skripteditor die ganze Bildschirmbreite.",
   "2026-12-09.new.tour": "In deinem ersten Spiel zeigt eine kurze Tour die versteckten Gesten des Spielbretts.",
   "2026-12-08.new.arrangeMenu": "Sitze anordnen: Ein Tipp auf einen Sitz öffnet sein Menü, um mit einem anderen Spieler die Charaktere zu tauschen, den Sitz umzubenennen oder zu entfernen.",
-  "2026-12-08.new.usageCounts": "Die App sendet jetzt anonyme Nutzungszahlen, damit sie besser werden kann, aber nie Namen, Notizen oder Eingaben. Ein Schalter in den Einstellungen stellt das ab.",
   "2026-12-06.new.shareTown": "Dorf teilen: Die Spieler verfolgen das Spiel auf dem eigenen Handy per Code oder QR-Code. Jeder nimmt einen Sitz und sieht nur sein eigenes Token.",
   "2026-12-06.new.joinTown": "Einem Dorf beitreten, von der Startseite aus: den Code eingeben, den der Bildschirm des Erzählers zeigt.",
   "2026-12-06.new.playerEye": "Auf dem Handy eines Spielers öffnet das Auge eine leere Karte, um dem Erzähler einen Charakter oder ein paar Worte zu zeigen.",

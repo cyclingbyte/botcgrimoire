@@ -13,7 +13,6 @@ the reference for those.
 | [UI](ui.md) | Art direction, layout, controls, motion and focus | How something looks or responds |
 | [Assets](../assets/README.md) | Sources, credits, icon builds and board captures | The artwork, README cover or site previews |
 | [CI](ci.md) | The checks, what they miss, and the deploy | The checks or the workflow |
-| [Admin](admin.md) | Usage counts in the Worker, their rows and queries, and the private stats page behind Access | `worker/usage.ts`, `worker/admin/`, or what the app counts |
 
 ## Source folders
 

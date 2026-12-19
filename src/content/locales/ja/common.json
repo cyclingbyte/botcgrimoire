@@ -67,9 +67,6 @@
   "feedbackSubject": "BotC Grimoire へのフィードバック",
   "feedbackInstalled": "インストール版アプリ",
   "version": "バージョン {version}",
-  "usageCounts": "利用状況の集計",
-  "usageSwitch": "利用状況を送信",
-  "usageBody": "匿名の利用状況は、アプリの改善に役立ちます。名前やメモなどの個人情報は一切収集しません。",
   "notFoundTitle": "ページが見つかりません",
   "notFound": "このアドレスには何もありません。ゲームと台本はホームにあります。"
 }

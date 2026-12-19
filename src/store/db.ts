@@ -11,7 +11,7 @@ import { SETTINGS_KEY } from './settingsDb'
 export { closeDb } from './database'
 export { addPlayTime, deleteGame, getGame, importGame, importGameRecord, listGames, purgeDeleted, PURGE_AFTER_MS, putGame, putGameOn, sameRecord, sameValue } from './gamesDb'
 export { deleteCharacter, deleteScript, listCharacters, listScripts, putCharacter, putScript } from './libraryDb'
-export { flushDraftSync, getDraft, getDrafts, getSettings, putDraft, putSettings, updateUsage } from './settingsDb'
+export { flushDraftSync, getDraft, getDrafts, getSettings, putDraft, putSettings } from './settingsDb'
 export type { DraftSlot } from './settingsDb'
 
 // Reads settings, saved lists and every game in one readonly transaction on startup, so cold start

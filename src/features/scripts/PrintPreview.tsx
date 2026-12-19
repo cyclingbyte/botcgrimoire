@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Modal } from 'react-native'
 
 import { editionArt } from '../../content/generated/art'
-import { countUse, useStore } from '../../store'
+import { useStore } from '../../store'
 import { printBacks, printBorders, printStyles } from '../../store/settings'
 import type { Settings } from '../../store/settings'
 import { artUri } from '../../ui/Art'
@@ -138,7 +138,7 @@ export function PrintPreview({ sheet, onClose }: { sheet: PrintableScript; onClo
           ? <IconButton icon={zoom ? 'minus' : 'search'} label={zoomLabel} onPress={() => setZoom(!zoom)} />
           : <Button icon={zoom ? 'minus' : 'search'} variant="text" label={zoomLabel} onPress={() => setZoom(!zoom)} />}
         <Button label={t('scripts.print')} variant="primary" icon="print" disabled={pages <= 0 || busy}
-          onPress={() => { countUse('scripts.print'); window.print() }} />
+          onPress={() => window.print()} />
       </div>
       <div className="print-main">
         <div className="print-options">

@@ -4,7 +4,6 @@ import { Image, StyleSheet, Text, View } from 'react-native'
 
 import type { Translate } from '../../content'
 import { communityArt } from '../../content/generated/art'
-import { countUse } from '../../store'
 import { Drawer } from '../../ui/Drawer'
 import { Icon } from '../../ui/icons'
 import { useReducedMotion } from '../../ui/motion'
@@ -51,13 +50,13 @@ export const AboutSection = ({ t, version }: { readonly t: Translate; readonly v
       <div className="settings-columns">
         <div ref={links} className="settings-support">
           <div onPointerEnter={replay} onFocus={replay}>
-            <TextLink href={shop} external surface="paper" onFollow={() => countUse('settings.shop')}>
+            <TextLink href={shop} external surface="paper">
               <PhysicalGrimoire key={String(reduced)} />
               <span>{t('common.buyPhysicalGrimoire')}</span>
             </TextLink>
           </div>
           <div onPointerEnter={replay} onFocus={replay}>
-            <TextLink href={tip} external surface="paper" onFollow={() => countUse('settings.tip')}>
+            <TextLink href={tip} external surface="paper">
               <Coffee key={String(reduced)} />
               <span>{t('common.buyCoffee')}</span>
             </TextLink>

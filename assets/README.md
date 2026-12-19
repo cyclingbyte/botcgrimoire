@@ -48,8 +48,7 @@ unless a line says otherwise.
   cache includes every layer.
 - [public/print](../public/print) adapts the village and board illustrations to A4 headers,
   frames, reference sheets and illustrated backs. The preview uses the same SVGs offline.
-- [art/paper](art/paper) contains the original SVG grain source (`grain.svg`, used by the admin
-  worker) and its pre-rasterised 192px tile (`grain.png`) tiled over the paper and ink of the
+- [art/paper](art/paper) contains the original SVG grain source (`grain.svg`) and its pre-rasterised 192px tile (`grain.png`) tiled over the paper and ink of the
   navigation pages, scripts and controls. The board keeps its AI-generated warm vellum texture.
 - [art/velvet](art/velvet): AI-generated burgundy, forest, midnight and plum fabric textures, each
   cropped to cover the board or page. These WebPs are the only copies, so they are the sources.

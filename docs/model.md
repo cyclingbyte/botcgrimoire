@@ -48,11 +48,10 @@ for new edits.
 ## One offline device
 
 A game needs no account, server or network, and a future account stays optional for play. The
-Storyteller is the only user: the event audience field is metadata, not access control. Three
-things use the network, and a game waits on none of them. Two happen only when the Storyteller
-asks. Sharing the town is one way: the Storyteller's device sends and other screens follow. A
-script's short link keeps a custom script on the site for whoever has its link. The third goes
-out on its own: a small bundle of anonymous usage counts, which a switch in Settings turns off.
+Storyteller is the only user: the event audience field is metadata, not access control. Two
+things use the network, only when the Storyteller asks, and a game waits on neither. Sharing the
+town is one way: the Storyteller's device sends and other screens follow. A script's short link
+keeps a custom script on the site for whoever has its link. Nothing counts how the app is used.
 
 ## The spectator view
 
@@ -164,51 +163,6 @@ A link needs a connection, and without one the window says so and offers to try 
 scripts, a link carried the whole script in its address ([Store](store.md#script-links)). The
 app no longer makes those, and the ones already sent keep opening, with no network. The file is
 the way to hand a script over with no site in between.
-
-## Usage counts
-
-The app counts how it is used and sends the counts to its own origin, so the developer can see
-which screens, editions and characters are played and which errors hit which devices, while no
-name, note or saved game leaves the device. [Privacy](../PRIVACY.md) lists every field for the
-people who use the app, and [Admin](admin.md) has the Worker and the page that reads the totals.
-
-- A bundle holds counts and ranges, each from a closed list: counter names, the three editions or
-  `custom`, seat counts, nights, minutes, device and browser families, window sizes. One reader,
-  `readUsage` in `src/store/usageProtocol.ts`, rebuilds a bundle from those lists, and the app and
-  the Worker share it, so a field or value that is not listed cannot be stored, whatever a device
-  sends. Counting something new means adding it to the list and to the privacy page.
-- Nothing in a bundle names a device, an install or a person: no id, no cookie, no full user
-  agent. Nothing ties two bundles to one device, so the totals say how the app is used and never
-  what one Storyteller did. A count that only means something joined to another bundle is not one
-  to add.
-- A day is the device's own calendar day and carries no time. A Storyteller's evening is one day
-  wherever the server's clock stands, and nothing says when in it a game was played. The host
-  marks a stored row with the time its bundle arrived, which is when the app was next opened or
-  put away.
-- A game's id never leaves the device, and neither does a screen's address, which holds one: an
-  error names only the kind of screen. A custom script is only `custom`, a homebrew character is
-  never counted, and an official character counts the games it was in, never its seat.
-- A game is described by facts in ranges, when it ends or once it has been left a day: its table,
-  last night and play time, how many seats have a typed name, how much was done after setup and
-  how many players died. How many seats are named is a count, and no name is in it. Whether a
-  game was a real one or someone trying the app is decided where the totals are read, never on
-  the device, so a count is never dropped for it.
-- An error's message can quote what it failed on, and that can be something typed. The shared
-  reader removes quoted text, addresses and long numbers and cuts the message to 120 characters,
-  so the Worker holds it to that whatever the app sent.
-- Counting is on by default, with a switch in Settings. Off counts nothing, sends nothing and
-  deletes what waited. A browser that sends Global Privacy Control or Do Not Track starts with the
-  switch off.
-- The counts go to the app's own origin, through code in this repository, and are stored with the
-  host that already serves the site: no third-party analytics tool or script sees them. They
-  leave when the app is opened or put away, at most once an hour, and a game never waits on them;
-  counts made offline go out the next time.
-
-Being on by default with no consent banner rests on the whole list: measurement of this site
-alone, people told what is counted, a way to object, no identifier, no tracking across sites and
-three months' retention. It is designed to fit the CNIL's exemption from consent for audience
-measurement. An identifier, a cookie, a time of day, a name, a free-text field or a third-party
-analytics tool would each break that, and with it the reason the counts need no banner.
 
 ## Boundaries
 

@@ -1,30 +1,28 @@
 // What the device says about itself, reduced: the browser and system by name for a feedback
-// email the person reads before sending, and by family for the usage counts, which never carry
-// the user agent. Below the features, since Settings and the store both read it.
-import type { UsageBrowser, UsageDevice, UsageSystem } from './usageProtocol'
+// email the person reads before sending. Below the features, since Settings reads it.
 
 // First match wins: Edge and every iPhone browser also claim Chrome or Safari, and Android claims
 // Linux.
-const browsers: readonly (readonly [name: string, family: UsageBrowser, pattern: RegExp])[] = [
-  ['Edge', 'edge', /Edg(?:A|iOS)?\/(\d+)/],
-  ['Samsung Internet', 'samsung', /SamsungBrowser\/(\d+)/],
-  ['Firefox', 'firefox', /(?:Firefox|FxiOS)\/(\d+)/],
-  ['Chrome', 'chrome', /(?:Chrome|CriOS)\/(\d+)/],
-  ['Safari', 'safari', /Version\/(\d+).*Safari/],
+const browsers: readonly (readonly [name: string, pattern: RegExp])[] = [
+  ['Edge', /Edg(?:A|iOS)?\/(\d+)/],
+  ['Samsung Internet', /SamsungBrowser\/(\d+)/],
+  ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/],
+  ['Chrome', /(?:Chrome|CriOS)\/(\d+)/],
+  ['Safari', /Version\/(\d+).*Safari/],
 ]
-const systems: readonly (readonly [name: string, family: UsageSystem, pattern: RegExp])[] = [
-  ['iOS', 'ios', /iPhone|iPad|iPod/],
-  ['Android', 'android', /Android/],
-  ['ChromeOS', 'chromeos', /CrOS/],
-  ['macOS', 'macos', /Mac OS X/],
-  ['Windows', 'windows', /Windows/],
-  ['Linux', 'linux', /Linux/],
+const systems: readonly (readonly [name: string, pattern: RegExp])[] = [
+  ['iOS', /iPhone|iPad|iPod/],
+  ['Android', /Android/],
+  ['ChromeOS', /CrOS/],
+  ['macOS', /Mac OS X/],
+  ['Windows', /Windows/],
+  ['Linux', /Linux/],
 ]
 
 const browserOf = (agent: string) => {
-  for (const [name, family, pattern] of browsers) {
+  for (const [name, pattern] of browsers) {
     const major = pattern.exec(agent)?.[1]
-    if (major) return { name, family, major }
+    if (major) return { name, major }
   }
   return undefined
 }
@@ -34,23 +32,8 @@ const browserOf = (agent: string) => {
 export const browserName = (agent: string): string => {
   const browser = browserOf(agent)
   if (!browser) return agent
-  const system = systems.find(([, , pattern]) => pattern.test(agent))?.[0]
+  const system = systems.find(([, pattern]) => pattern.test(agent))?.[0]
   return [`${browser.name} ${browser.major}`, system].filter(Boolean).join(', ')
-}
-
-export const browserFamily = (agent: string): UsageBrowser => browserOf(agent)?.family ?? 'other'
-
-// An iPad asks for the desktop site by default and then says it is a Mac; only its touch screen
-// tells it apart.
-const iPadAsMac = (agent: string, touchPoints: number): boolean => /Macintosh/.test(agent) && touchPoints > 1
-
-export const systemFamily = (agent: string, touchPoints = 0): UsageSystem =>
-  iPadAsMac(agent, touchPoints) ? 'ios' : systems.find(([, , pattern]) => pattern.test(agent))?.[1] ?? 'other'
-
-export const deviceKind = (agent: string, touchPoints = 0): UsageDevice => {
-  if (/iPhone|iPod|Windows Phone/.test(agent) || (/Android/.test(agent) && /Mobile/.test(agent))) return 'phone'
-  if (/iPad|Android|Tablet/.test(agent) || iPadAsMac(agent, touchPoints)) return 'tablet'
-  return 'computer'
 }
 
 // The installed app runs standalone; iPhone also flags a page opened from the home screen.

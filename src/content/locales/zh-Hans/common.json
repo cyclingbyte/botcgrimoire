@@ -67,9 +67,6 @@
   "feedbackSubject": "BotC Grimoire 反馈",
   "feedbackInstalled": "已安装的应用",
   "version": "版本 {version}",
-  "usageCounts": "使用统计",
-  "usageSwitch": "发送使用统计",
-  "usageBody": "这些匿名使用统计有助于改进应用。不会收集任何个人数据，包括名字和笔记。",
   "notFoundTitle": "找不到页面",
   "notFound": "此地址没有内容。你的对局和剧本都在主页。"
 }

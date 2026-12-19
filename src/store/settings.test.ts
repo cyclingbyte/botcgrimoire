@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Locale } from '../content'
 import { boardColours } from '../content'
 
-import { defaultSettings, usageOn, withDefaults } from './settings'
+import { defaultSettings, withDefaults } from './settings'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -100,32 +100,7 @@ it('drops unknown backgrounds and malformed motion settings', () => {
   expect(settings).not.toHaveProperty('boardMotion')
 })
 
-describe('usage counts', () => {
-  it('are on by default, and off where the browser asks not to be tracked', () => {
-    vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(usageOn(withDefaults(undefined))).toBe(true)
-    vi.stubGlobal('navigator', { language: 'en-US', globalPrivacyControl: true })
-    expect(usageOn(withDefaults(undefined))).toBe(false)
-    vi.stubGlobal('navigator', { language: 'en-US', doNotTrack: '1' })
-    expect(usageOn(withDefaults(undefined))).toBe(false)
-    vi.stubGlobal('navigator', { language: 'en-US', globalPrivacyControl: false, doNotTrack: '0' })
-    expect(usageOn(withDefaults(undefined))).toBe(true)
-  })
-
-  it('follow a choice made in Settings over the browser', () => {
-    vi.stubGlobal('navigator', { language: 'en-US', globalPrivacyControl: true })
-    expect(usageOn(withDefaults({ usage: true }))).toBe(true)
-    vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(usageOn(withDefaults({ usage: false }))).toBe(false)
-  })
-
-  it('keep only a real choice, so an unset one still follows the browser', () => {
-    vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(withDefaults({ usage: false })).toEqual({ locale: 'en', boardColour: 'burgundy', usage: false })
-    expect('usage' in withDefaults({ usage: 'yes' as unknown as boolean })).toBe(false)
-    expect('usage' in withDefaults(undefined)).toBe(false)
-  })
-
+describe('the tour', () => {
   it('keeps the tour\'s record only in its own shape', () => {
     vi.stubGlobal('navigator', { language: 'en-US' })
     expect(withDefaults({ hints: { seen: ['holdToken', 3 as unknown as string] } }).hints).toEqual({ seen: ['holdToken'] })

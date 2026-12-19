@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Appen sender ikke lenger bruksstatistikk, og Innstillinger har ikke lenger en bryter for det.",
   "2026-12-18.better.scriptHandoff": "Et manuskript sendt tilbake fra den andre telefonen eller nettbrettet kan nå erstatte det lagrede med samme navn, og manuskriptredigeringen har også Del.",
   "2026-12-17.new.firstNightSetup": "Etter utdelingen viser Oppsett-vinduet demonens bløffer og påminnelsene for den første natten: trykk på én, og så på plassen den skal ligge på.",
   "2026-12-17.new.bagShuffle": "Fyll posen har nå også en knapp for tilfeldig valg: den velger rollene til posen som Tilfeldig på ark for nytt spill.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Trykk på et navn i nattrekkefølgen for å finne plassen. Hold musepekeren over en rolle for å markere spillerne som har den.",
   "2026-12-12.better.voter": "Ved stemmetallet ser du hvem som skal stemme. Dobbeltpilen avslutter avstemningen tidlig.",
   "2026-12-12.fix.backup": "Når du importerer en sikkerhetskopi, beholdes endringer fra andre vinduer. Et skadet spillernavn blokkerer ikke lenger historikken.",
-  "2026-12-12.fix.usageTabs": "Hvis du slår av bruksstatistikk, forblir den av når du endrer en innstilling i en annen fane.",
   "2026-12-12.better.scriptDraft": "Du kan lagre et manuskript uten roller.",
   "2026-12-12.better.drawBag": "Spillerne kan riste telefonen for å blande brikkene og så trykke på en brikke eller dra den ut av posen.",
   "2026-12-12.better.nominations": "En pekende hånd viser hvem som nominerte, og en silhuett viser hvem som ble nominert. I liggende visning flyttes avstemningen under brikkene hvis det er trangt.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Landsbyen vises på startskjermen. På mobilen bruker manuskriptet hele skjermbredden når du leser og redigerer det.",
   "2026-12-09.new.tour": "I ditt første spill viser en kort omvisning brettets skjulte bevegelser.",
   "2026-12-08.new.arrangeMenu": "Ordne setene: et trykk på et sete åpner menyen, for å bytte rolle med en annen spiller, gi setet nytt navn eller fjerne det.",
-  "2026-12-08.new.usageCounts": "Appen sender nå anonym bruksstatistikk for å bli bedre, men aldri navn, notater eller noe du skriver. En bryter i Innstillinger slår det av.",
   "2026-12-06.new.shareTown": "Del landsbyen: spillerne følger spillet på sin egen mobil med en kode eller QR-kode. Hver spiller tar ett sete og ser bare sin egen brikke.",
   "2026-12-06.new.joinTown": "Bli med i en landsby fra Hjem: skriv inn koden som Fortellerens skjerm viser.",
   "2026-12-06.new.playerEye": "På en spillers mobil åpner øyet et blankt kort, for å vise Fortelleren en karakter eller noen ord.",

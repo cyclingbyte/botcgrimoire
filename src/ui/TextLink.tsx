@@ -19,12 +19,11 @@ export const withLink = (sentence: string, link: ReactNode) => {
 type TextLinkProps = {
   readonly surface: 'paper' | 'felt'
   readonly children: ReactNode
-} & ({ readonly href: string; readonly external?: boolean; readonly onFollow?: () => void } | { readonly onPress: () => void })
+} & ({ readonly href: string; readonly external?: boolean } | { readonly onPress: () => void })
 
 // An underlined phrase in the ink of the surface it sits on; the underline turns brass on hover.
 // Given onPress instead of href, it is a button that looks the same, for an action that sits in a
-// line of links and goes nowhere, such as copying an address. `onFollow` hears a link being
-// followed and changes nothing about where it goes.
+// line of links and goes nowhere, such as copying an address.
 export const TextLink = (props: TextLinkProps) => {
   const className = `grimoire-link grimoire-link-${props.surface}`
   return (
@@ -33,8 +32,7 @@ export const TextLink = (props: TextLinkProps) => {
       {'onPress' in props ? (
         <button type="button" className={`${className} grimoire-link-button`} onClick={props.onPress}>{props.children}</button>
       ) : (
-        <a href={props.href} className={className} target={props.external ? '_blank' : undefined} rel={props.external ? 'noopener noreferrer' : undefined}
-          onClick={props.onFollow}>
+        <a href={props.href} className={className} target={props.external ? '_blank' : undefined} rel={props.external ? 'noopener noreferrer' : undefined}>
           {props.children}
         </a>
       )}

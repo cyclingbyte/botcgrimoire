@@ -1,7 +1,6 @@
 // Feedback goes by email, which needs no account, or to the GitHub bug form for those who have
 // one. Both carry what a report needs: the build, the language and the device. Feedback sends
-// nothing itself: the mail app or GitHub shows every word before it leaves (docs/app.md). The
-// anonymous usage counts are the one thing the app sends on its own, and Settings has their switch.
+// nothing itself: the mail app or GitHub shows every word before it leaves (docs/app.md).
 import { useEffect, useState } from 'react'
 
 import type { Locale, Translate } from '../../content'

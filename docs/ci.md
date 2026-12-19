@@ -22,7 +22,7 @@ in [.nvmrc](../.nvmrc) and a clean install. `npm run verify` runs the lot:
   doesn't notice those.
 - Offline: `npm run test:pwa` checks the manifest, icons, sharing and search tags and font
   preloads, then runs the service worker in a simulated browser: offline routes, updates, failed
-  downloads, and the admin page and API always left to the network.
+  downloads, and the API always left to the network.
 - Browser: `npm run test:browser` drives Chromium through the real export, one case per risk the
   other checks can't reach: offline use, a full game to Replay, phone layout and keyboard, long
   translated labels, scripts across devices by a link the site keeps and by an older one that carries
@@ -41,7 +41,7 @@ Install the test browser once with `npx playwright install --only-shell chromium
 it free.
 
 For a second browser, install WebKit once with `npx playwright install webkit` and run
-`npm run test:webkit` after a build. It runs the History, Undo, two-window and usage tests
+`npm run test:webkit` after a build. It runs the History, Undo and two-window tests
 against the same export, including phone layouts and touch input. It uses the same port as the
 Chromium run, so run them in turn.
 
@@ -57,17 +57,13 @@ an API minimatch 11 kept. Drop the entry once Expo's own range allows a fixed mi
 ## Deploy
 
 A push to `main` runs the same checks, then `wrangler deploy` uploads the export to Cloudflare,
-with the Worker that answers `/api/*` and `/admin` alone: the shared town's relay and the short
-script links, each a Durable Object class, the usage counts' Analytics Engine dataset, three rate
-limits, and the admin page, all of which the free plan allows. The deploy also turns off the
-`workers.dev` and preview addresses, so the Worker answers on botcgrimoire.com alone, and its log
-lists no targets since the custom domain is kept in the dashboard. The admin's Access settings
-and read-only analytics token are Worker secrets, set once by hand
-([Admin](admin.md#setting-it-up-on-cloudflare)): no deploy sets or overwrites them, and without
-them the admin stays shut. The dataset needs Analytics Engine turned on for the account once, or
-the deploy is refused. The deploy runs on the same machine as `npm ci`, so an install script could
-tamper with wrangler while the Cloudflare token is around: treat a change to the dependencies or
-the lockfile as one that could deploy. The deploy step names this repository, so a fork runs the checks but never deploys,
+with the Worker that answers `/api/*` alone: the shared town's relay and the short script links,
+each a Durable Object class, and two rate limits, all of which the free plan allows. The deploy
+also turns off the `workers.dev` and preview addresses, so the Worker answers on botcgrimoire.com
+alone, and its log lists no targets since the custom domain is kept in the dashboard. The deploy
+runs on the same machine as `npm ci`, so an install script could tamper with wrangler while the
+Cloudflare token is around: treat a change to the dependencies or the lockfile as one that could
+deploy. The deploy step names this repository, so a fork runs the checks but never deploys,
 and a renamed repository must update that name or deploys stop while the checks stay green.
 
 Two exports of the same sources are identical, so a push that changes nothing the app bundles

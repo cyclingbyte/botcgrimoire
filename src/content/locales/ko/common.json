@@ -67,9 +67,6 @@
   "feedbackSubject": "BotC Grimoire 피드백",
   "feedbackInstalled": "설치된 앱",
   "version": "버전 {version}",
-  "usageCounts": "사용 통계",
-  "usageSwitch": "사용 통계 보내기",
-  "usageBody": "익명 사용 통계는 앱을 개선하는 데 도움이 됩니다. 이름이나 메모 같은 개인 정보는 전혀 수집하지 않습니다.",
   "notFoundTitle": "페이지를 찾을 수 없음",
   "notFound": "이 주소에는 아무것도 없습니다. 게임과 스크립트는 홈에 있습니다."
 }

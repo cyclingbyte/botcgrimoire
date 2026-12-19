@@ -54,7 +54,7 @@ import { EndGame } from './EndGame'
 import { VictoryAnnouncement } from './VictoryAnnouncement'
 import { watchSpectators } from '../../store/spectators'
 import type { GameId } from '../../store'
-import { countInGame, useStore } from '../../store'
+import { useStore } from '../../store'
 import { ShareTown, useTownShare } from './ShareTown'
 import { GameOverActions, actionsRoom, revealHintRoom } from './GameOverActions'
 import { fitsUnder } from './victory'
@@ -113,10 +113,9 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   // Asking for the window is asking to share: the code is there as it opens.
   const startShare = share.start
   const openShare = useCallback(() => {
-    if (!shared) countInGame('town.share')
     startShare()
     setShareOpen(true)
-  }, [startShare, shared])
+  }, [startShare])
   const e = useEdits()
   const interaction = useBoardInteraction()
   const insets = useSafeAreaInsets()
@@ -127,7 +126,7 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   const [bluffsOpen, setBluffsOpen] = useState(false)
   // Opened from the not-in-play phrase, the drawer is on the way to a card, so its Show leads.
   const [bluffsToShow, setBluffsToShow] = useState(false)
-  const openBluffs = useCallback((toShow: boolean) => { countInGame('board.bluffsWindow'); setBluffsToShow(toShow); setBluffsOpen(true) }, [])
+  const openBluffs = useCallback((toShow: boolean) => { setBluffsToShow(toShow); setBluffsOpen(true) }, [])
   const openBluffsFromTray = useCallback(() => openBluffs(false), [openBluffs])
   const closeBluffs = useCallback(() => setBluffsOpen(false), [])
   const [looseOpen, setLooseOpen] = useState(false)
@@ -243,15 +242,15 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   // The eye opens the blank card: its phrases are the cards about no seat, and anything else is
   // written or typed in tokens on it.
   const { showCard } = interaction
-  const openShow = useCallback(() => { countInGame('board.showCard'); showCard({ words: '', characters: [] }) }, [showCard])
+  const openShow = useCallback(() => showCard({ words: '', characters: [] }), [showCard])
   const openLoose = useCallback(() => setLooseOpen(true), [])
-  const openHistory = useCallback(() => { countInGame('board.history'); setHistoryOpen(true) }, [])
+  const openHistory = useCallback(() => setHistoryOpen(true), [])
   const openEnd = useCallback(() => setEndOpen(true), [])
   const askHome = useCallback(() => setConfirmHome(true), [])
   // The spectator view opens in a window of its own, which the Storyteller drags to the screen
   // the table watches. The window keeps one name, so asking again, in this game or the next,
   // loads the game into the window already on that screen.
-  const openSpectators = useCallback(() => { countInGame('town.spectator'); globalThis.open?.(`/game/${encodeURIComponent(id)}?view=spectator`, 'botc-spectator') }, [id])
+  const openSpectators = useCallback(() => { globalThis.open?.(`/game/${encodeURIComponent(id)}?view=spectator`, 'botc-spectator') }, [id])
   // A second window needs a desktop to drag it on. A device with only a touch screen shows one
   // page at a time, and mirroring it would put the grimoire on the table's screen.
   const [secondWindow] = useState(() => globalThis.matchMedia?.('(any-pointer: fine)').matches === true)
@@ -289,10 +288,9 @@ const Board = ({ id, replay = false, openSetup = false, deal = false, panels, ti
   }, [currentView])
   const handlePhase = useCallback(() => {
     if (pick) cancelRequest()
-    if (!phaseOpen && currentPhase === 'day') countInGame('day.sheet')
     setPhaseOpen(!phaseOpen)
     setReferenceTab(null)
-  }, [pick, cancelRequest, phaseOpen, currentPhase, setPhaseOpen, setReferenceTab])
+  }, [pick, cancelRequest, phaseOpen, setPhaseOpen, setReferenceTab])
   const handleStartDay = useCallback(() => {
     cancelRequest()
     append({ kind: 'phase', to: 'day' })

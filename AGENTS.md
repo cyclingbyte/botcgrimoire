@@ -51,9 +51,8 @@ who plays, not someone who codes, in the game's words and the app's own labels.
 [CONTRIBUTING.md](CONTRIBUTING.md#whats-new) has the rules and examples. Keep the page to what
 matters: small polish, renames, refactors, tests, docs and CI add none.
 
-The app sends anonymous usage counts to its own origin, as [PRIVACY.md](PRIVACY.md) describes.
-Anything counted is a count or a range from the closed lists in `src/store/usageProtocol.ts`, listed
-in PRIVACY.md in the same change, and never a name, a note, typed text or an id.
+The app counts nothing and sends nothing on its own ([PRIVACY.md](PRIVACY.md)). Don't add usage
+counting or analytics.
 
 A push to `main` deploys botcgrimoire.com once the checks pass. `main` takes changes only through
 pull requests: merge one only when the developer asks or approves. On your own working branch,

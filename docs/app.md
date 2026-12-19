@@ -35,7 +35,7 @@ features.
 | `/game/[id]` | `board`, `setup`, `day` | The board; `?draw=` and `?discovery=` hold a player's turn, `?replay=history` a replay opened from History, `?replay=1` the board’s own replay, where the older `/game/[id]/history` address redirects, and `?view=spectator` the spectator view, `?view=player3` the view of the player in the third seat |
 | `/history`, `/history/[id]` | `history` | Saved games, optionally one opened |
 | `/scripts` | `scripts` | Read, compose, import, share and print scripts; homebrew characters; `?import=1` opens the import window, a `#s=` or `#script=` link opens its script |
-| `/settings` | `settings` | Language, grimoire theme and background motion, feedback, usage counts and About |
+| `/settings` | `settings` | Language, grimoire theme and background motion, feedback and About |
 | `/town` | `board` | A shared town followed from another screen; `?code=` names it, and without one the screen is sent to Home, which asks for it |
 | any other address | `shell` | Page not found, in the chosen language, with the way back to Home; Expo's `/_sitemap` shows it too |
 
@@ -387,7 +387,7 @@ at night turned to the Storyteller, or a token or a few words turned to another 
 It comes up blank with neither keyboard up, and takes typed words and the script's tokens as the
 Storyteller's does. It offers nothing written: the answers, the official phrases and a script's
 cards are the Storyteller's. Any token can go on it, so it proves nothing about the player holding
-it. What is shown is never sent or kept; the usage counts note only that the eye was opened.
+it. What is shown is never sent or kept.
 
 ## Saved games and replay
 
@@ -556,24 +556,6 @@ foot. A page no worker controls yet, the very first load, has none, and the emai
 
 Home offers Feedback beside the badge and About to someone who has played, and opens Settings on
 its group. Settings always has it.
-
-## Usage counts
-
-The app counts how it is used and sends the counts to its own site, the one thing it sends on its
-own. [Model](model.md#usage-counts) says what may be counted and why no banner asks first, and
-[Store](store.md#usage-counts) how the device keeps and sends them.
-
-Settings has a group of its own, after Feedback: a switch, Send usage counts, and one sentence
-under it saying the counts are anonymous, what they are for, and that no personal data is
-collected. It lists nothing: the full list is `PRIVACY.md`. The switch is on unless the person
-turned it off, or their browser sends Global Privacy Control or Do Not Track and they never turned
-it on. Turning it off deletes what waited and counts nothing more, at once.
-
-Counting changes nothing the Storyteller sees or does: no control waits on it, no prompt asks for
-it, and a game plays the same with the switch either way, offline included. A count names what was
-done, never what was typed or chosen: opening the bluffs window counts, the bluffs do not. A game
-counts its start, when it first leaves setup, and its end, when the ending is recorded, once each,
-however often either is undone and done again.
 
 ## What's new
 

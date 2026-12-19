@@ -71,9 +71,6 @@
   "feedbackSubject": "Feedback om BotC Grimoire",
   "feedbackInstalled": "installerad app",
   "version": "Version {version}",
-  "usageCounts": "Användningsstatistik",
-  "usageSwitch": "Skicka användningsstatistik",
-  "usageBody": "Den här anonyma användningsstatistiken hjälper till att göra appen bättre. Inga personuppgifter samlas in: varken namn eller anteckningar.",
   "notFoundTitle": "Sidan hittades inte",
   "notFound": "Det finns inget på den här adressen. Dina spel och manus finns på Hem."
 }

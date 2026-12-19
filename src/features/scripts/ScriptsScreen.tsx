@@ -11,7 +11,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import type { CustomScript, Homebrew, Script, UiKey } from '../../content'
 import { editionAuthor, gameText, isCustom, scriptAuthor } from '../../content'
 import type { SavedScript } from '../../store'
-import { countUse, namesake, sameScriptFile, useStore } from '../../store'
+import { namesake, sameScriptFile, useStore } from '../../store'
 import { isWeb, pickTextFile } from '../../store/browser'
 import { linkKey } from '../../store/scriptLink'
 import { shortLinkKey } from '../../store/scriptShareProtocol'
@@ -146,7 +146,6 @@ export const ScriptsScreen = () => {
           view({ kind: 'list' })
           setImportErrors(read.errors)
         } else {
-          countUse('scripts.linkOpened')
           setImportErrors([])
           setKeepFailed(false)
           view({ kind: 'received', script: read.script })
@@ -184,7 +183,6 @@ export const ScriptsScreen = () => {
     const read = importText(text)
     if ('errors' in read) setImportErrors(invalid(read.errors))
     else {
-      countUse('scripts.importFile')
       show({ kind: 'received', script: read.script })
     }
   }

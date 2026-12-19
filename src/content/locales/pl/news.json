@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Aplikacja nie wysyła już statystyk użycia, a w Ustawieniach nie ma już ich przełącznika.",
   "2026-12-18.better.scriptHandoff": "Skrypt odesłany z drugiego telefonu lub tabletu może teraz zastąpić zapisany o tej samej nazwie, a edytor skryptów też ma Udostępnij.",
   "2026-12-17.new.firstNightSetup": "Po rozdaniu okno Przygotowanie pokazuje blefy Demona i przypominajki na pierwszą noc: dotknij jednej, a potem miejsca, na które trafia.",
   "2026-12-17.new.bagShuffle": "Napełnij worek ma też przycisk losowania: wybiera postacie do worka tak jak Losuj przy nowej grze.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Dotknij imienia w kolejności nocnej, aby znaleźć miejsce gracza. Najedź myszą na postać, aby podświetlić jej graczy.",
   "2026-12-12.better.voter": "Obok wyniku widać, kto teraz głosuje. Podwójna strzałka kończy głosowanie wcześniej.",
   "2026-12-12.fix.backup": "Import kopii zapasowej zachowuje zmiany z innych okien. Uszkodzona nazwa gracza nie blokuje już historii.",
-  "2026-12-12.fix.usageTabs": "Po wyłączeniu wysyłania statystyk zmiana ustawień w innej karcie już go nie włącza.",
   "2026-12-12.better.scriptDraft": "Możesz zapisać skrypt bez postaci.",
   "2026-12-12.better.drawBag": "Gracze mogą potrząsnąć telefonem, by wymieszać żetony, a następnie dotknąć jednego lub wyciągnąć go z worka.",
   "2026-12-12.better.nominations": "Dłoń wskazuje, kto nominował, a sylwetka, kto został nominowany. W widoku poziomym pasek głosowania przesuwa się pod żetony, gdy brakuje miejsca.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Na ekranie głównym widać teraz wioskę. Na telefonie skrypty i ich edytor zajmują całą szerokość ekranu.",
   "2026-12-09.new.tour": "W pierwszej grze krótki przewodnik pokazuje ukryte gesty planszy.",
   "2026-12-08.new.arrangeMenu": "Rozmieść miejsca: dotknięcie miejsca otwiera jego menu, by zamienić postać z innym graczem, zmienić nazwę miejsca albo je usunąć.",
-  "2026-12-08.new.usageCounts": "Aplikacja wysyła teraz anonimowe statystyki użycia, które pomagają ją ulepszać, ale nigdy nie wysyła imion, notatek ani wpisanego tekstu. Można to wyłączyć w Ustawieniach.",
   "2026-12-06.new.shareTown": "Udostępnij miasteczko: gracze śledzą grę na swoim telefonie dzięki kodowi lub kodowi QR. Każdy zajmuje jedno miejsce i widzi tylko swój żeton.",
   "2026-12-06.new.joinTown": "Dołącz do miasteczka ze strony Start: wpisz kod, który pokazuje ekran Bajarza.",
   "2026-12-06.new.playerEye": "Na telefonie gracza oko otwiera pustą kartę, by pokazać Bajarzowi postać lub kilka słów.",

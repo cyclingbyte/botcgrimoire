@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState } from 'react'
 import { useRouter } from 'expo-router'
 import { isEmptySeat } from '../../content'
-import { countInGame, useStore } from '../../store'
+import { useStore } from '../../store'
 import { bluffsOf } from '../../store/bluffs'
 import { listed } from '../../store/scriptSheet'
 import { Button } from '../../ui/Button'
@@ -47,24 +47,22 @@ export const SetupPanel = () => {
     {actions?.shareTown ? <Button surface="paper" icon={actions.sharing ? 'check' : 'share'} label={t('town.share')} onPress={actions.shareTown} /> : null}
     {bag ? <>
       <Button surface="paper" icon="players" label={t(started ? 'setup.drawResume' : 'setup.drawBegin')}
-        onPress={() => { countInGame('setup.draw'); router.setParams({ draw: 'ready' }) }} />
+        onPress={() => router.setParams({ draw: 'ready' })} />
       {/* The window steps aside so the Storyteller watches the tokens land. */}
       <Button surface="paper" icon="shuffle" label={t('setup.dealRandom')} onPress={() => {
-        countInGame('setup.dealRandom')
         deal(dealDraw(board, bag, Math.random, roles))
         visibility?.onClose()
       }} />
     </> : null}
     {room > 0 ? <Button surface="paper" icon="character" label={t('setup.fillBag')} onPress={() => setPicking(true)} /> : null}
     {!bag ? <Button surface="paper" icon="show" label={t('setup.discoveryBegin')} disabled={!ready} explanation={t('setup.discoveryUnavailable')}
-      onPress={() => { countInGame('setup.discovery'); router.setParams({ discovery: 'ready' }) }} /> : null}
+      onPress={() => router.setParams({ discovery: 'ready' })} /> : null}
     {/* Once the seats have characters, what the first night wants out before anyone wakes. */}
     {open && empty.length < board.seats.length ? <FirstNightTokens board={board} bluffs={bluffs} locale={settings.locale} live={live} t={t}
       append={append} appendAll={appendAll} onBluffs={actions?.chooseBluffs} /> : null}
     <BagPicker visible={picking} onClose={() => setPicking(false)} script={board.script} count={room}
       selected={seatedCharacters(inBag)}
       onFill={characters => {
-        countInGame('setup.fillBag')
         if (loose.length > 0) appendAll(loose)
         setDraw(refillBag(board, bag, characters, roles)); setPicking(false)
       }} />

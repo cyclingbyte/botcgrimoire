@@ -1,7 +1,7 @@
 # Store: saving games and moving through them
 
 The store keeps everything on the device: games, the undo and replay cursor, play time, scripts,
-homebrew characters, drafts and settings, and the usage counts waiting to be sent. [Engine](engine.md) says what an event does to the board
+homebrew characters, drafts and settings. [Engine](engine.md) says what an event does to the board
 and [Model](model.md) explains why the log comes first.
 
 ## What is saved
@@ -33,7 +33,7 @@ each other as it changes, so one that closes or crashes leaves nothing behind.
 ## Where it lives
 
 One IndexedDB database, `botcgrimoire`: a `games` store keyed by id, and a `settings` store with
-the preferences, scripts, homebrew characters, drafts and usage counts under their own keys. Never rename the
+the preferences, scripts, homebrew characters and drafts under their own keys. Never rename the
 database or a key, since devices already hold data under them. `localStorage` is too small and
 synchronous for a season of games.
 
@@ -142,14 +142,12 @@ counts the hours the app was closed. Play time counts from creation, setup inclu
 ## Custom scripts and settings
 
 Settings hold the language, the grimoire theme, background motion, the print
-style, border and back, the usage counts switch and which steps of the board's tour were shown
+style, border and back and which steps of the board's tour were shown
 ([UI](ui.md#the-tour)), apart from any game. The cloth identifies the theme. When reading
 older preferences, Rooftops and Woodland take precedence over the cloth. Otherwise keep a
 supported cloth or fall back to the village. Choosing a theme clears the old scene in the same write.
 Each window writes just the preferences it changed, merged with the stored ones in a single
-transaction. Changing the theme in a window left open cannot turn usage counts back on.
-The usage switch is saved only once the person flips it. Until then it follows the browser
-([App](app.md#usage-counts)). The first render uses
+transaction, so a window left open cannot undo another's change. The first render uses
 English, or the language of a language's own Home ([App](app.md#search-and-sharing)), so it matches
 the static export. After that the store applies the language [App](app.md#language) picks and
 saves it; a route change never rewrites it.
@@ -172,55 +170,6 @@ transaction itself: the browser otherwise commits only once the page has heard t
 succeeded, and a page being reloaded or closed never does. Saving or discarding clears
 it; a failed save keeps it. [App](app.md#scripts) owns when it reopens. A draft of an unexpected
 shape is ignored, not migrated: it is work in progress, not a record.
-
-## Usage counts
-
-What the counts are and why they need no consent is [Model](model.md#usage-counts)'s, and the
-wire format is `src/store/usageProtocol.ts`, which the Worker reads with.
-
-The device keeps one record, `usage` in the `settings` store: the days waiting to be sent, each
-already a `UsageDay` of the protocol, and beside them what it takes to count a thing once. That is
-the ids of the games already counted as started and as described, ended or left, and of those
-whose shared town another screen followed, kept 60 days, which outlasts any game
-left open, and the `counter game` pairs already in today's `games`, which reset at the next local
-day. Those hold game ids, so they never go into a bundle. It also keeps the day `app.open` was last
-counted, the last build seen running, to count an update, and when the last bundle was taken out.
-A day takes the build, language and style in use at its first count, and is the device's own
-calendar day.
-
-A count is pushed onto an array in memory and costs a tap nothing. The array is written a few
-seconds later, and at once when the page is hidden or closed, in one transaction that reads the
-record and writes it back, so two windows both land. Counts made before the settings load wait in
-memory and go if the switch is off. Nothing counts in the export, without IndexedDB, or with the
-switch off; turning it off drops the array and deletes the record.
-
-A game starts the first time an append takes its board out of setup, and ends when an append
-records its ending, each once, by the ids above: undoing and redoing, reopening or importing the
-game counts neither again.
-
-A game is described once, by `gameFacts`, as it stands at that moment: script, seats, last night
-and play time, how many seats carry a typed name, how many edits were recorded since it left
-setup and how many players are dead, each a range, and whether another screen followed its shared
-town. These are facts, not a verdict: which games were real ones is for the admin page to say
-([Admin](admin.md#real-games)), so nothing here decides it and nothing is dropped. An ending
-describes its game. A started game with no ending is described as left once it has not been played
-for a day, looked for a few seconds after each opening of the app, or when it is deleted, on the
-last day it was played. A game described as left is not described again if it is ended later.
-
-Every append is counted by the kinds of edit in its batch, once each,
-leaving out what a gesture does on its way to another, such as the ghost votes a confirmed count
-spends. What only a screen knows, a window opened or a link followed, is counted where it happens,
-in the open game when there is one.
-
-A bundle goes out when the app opens and when it is hidden or closed, if one is due: something
-waits, the browser is online and the last one was taken out at least `sendEvery`, an hour, ago. It
-is the waiting days that fit the protocol's limits: days older than it accepts go, and then, while
-it is still too many rows or bytes, the oldest days lose their characters and then go whole. It is
-taken out of the record in the same transaction that decides it is due, then posted to
-`/api/usage` with `keepalive`. Sending is at most once: a page that dies on the way loses the
-bundle rather than sending it twice. A network failure, a 5xx or a 429 while the page lives puts
-it back, added to whatever was counted meanwhile, for the next turn an hour on; any other answer
-drops it. Settings shows the same bundle, built from the same record, without taking it out.
 
 ## The shared town
 

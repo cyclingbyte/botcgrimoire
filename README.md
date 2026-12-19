@@ -40,8 +40,8 @@ browser's install button or, on iPhone and iPad, choose Add to Home Screen from 
 menu. You can then run a whole game offline, including the illustrated backgrounds.
 
 Updates arrive on their own when you're online, and your saved games stay. They live in your
-browser, so clearing the site's data clears them too. The app sends anonymous usage counts, never
-names or notes, and Settings turns them off: [PRIVACY.md](PRIVACY.md) lists what they hold.
+browser, so clearing the site's data clears them too. The app counts nothing about how you use
+it, as [PRIVACY.md](PRIVACY.md) says.
 
 ## Contributing
 

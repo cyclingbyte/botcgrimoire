@@ -1,6 +1,6 @@
-import { scriptShareLimits, sharedScriptLifetime, sharedScriptsPath } from '../src/store/scriptShareProtocol'
+import { scriptShareLimits, sharedScriptLifetime } from '../src/store/scriptShareProtocol'
 import type { Art, Library, ShelvedScript } from './library'
-import { asksShelfStats, check, deposit, libraryLimits, purge, read, remove, shelfStatsAddress } from './library'
+import { check, deposit, libraryLimits, purge, read, remove } from './library'
 
 // A shelf in maps and a clock the test moves.
 const makeLibrary = () => {
@@ -155,18 +155,5 @@ describe('short script links', () => {
     tick(day)
     weigh(libraryLimits.weight + 1)
     expect((await deposit(library, file())).status).toBe(503)
-  })
-})
-
-describe("the shelf's totals", () => {
-  it('answer only the address the Worker makes, which the public router never forwards', () => {
-    expect(asksShelfStats(new Request(shelfStatsAddress))).toBe(true)
-    expect(asksShelfStats(new Request(shelfStatsAddress, { method: 'POST', body: '[]' }))).toBe(false)
-    expect(new URL(shelfStatsAddress).pathname.startsWith(sharedScriptsPath)).toBe(false)
-    // What the public router hands the shelf: the site's own requests for /api/scripts and its codes.
-    for (const url of ['https://botcgrimoire.com/api/scripts', 'https://botcgrimoire.com/api/scripts/ABCDEFGH', 'https://botcgrimoire.com/stats',
-      'https://botcgrimoire.com/api/scripts/../../stats', 'http://127.0.0.1:4173/api/scripts']) {
-      expect(asksShelfStats(new Request(url))).toBe(false)
-    }
   })
 })

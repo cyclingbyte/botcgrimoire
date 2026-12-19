@@ -71,9 +71,6 @@
   "feedbackSubject": "Feedback zu BotC Grimoire",
   "feedbackInstalled": "installierte App",
   "version": "Version {version}",
-  "usageCounts": "Nutzungszahlen",
-  "usageSwitch": "Nutzungszahlen senden",
-  "usageBody": "Diese anonymen Nutzungszahlen helfen, die App zu verbessern. Es werden keine persönlichen Daten erfasst: keine Namen, keine Notizen.",
   "notFoundTitle": "Seite nicht gefunden",
   "notFound": "Unter dieser Adresse gibt es nichts. Deine Spiele und Skripte findest du auf der Startseite."
 }

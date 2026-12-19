@@ -7,7 +7,7 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import type { CustomScript, UiKey } from '../../content'
 import { scriptFile } from '../../content'
-import { countUse, serializeScript, useStore } from '../../store'
+import { serializeScript, useStore } from '../../store'
 import { isWeb } from '../../store/browser'
 import { hasEmbeddedArt, hasEmbeddedLogo } from '../../store/scriptLink'
 import type { ShareFailure, SharedLink } from '../../store/scriptShare'
@@ -68,7 +68,6 @@ export const ShareScript = ({ visible, script, onClose, onExport }: ShareScriptP
     let live = true
     // A page that is not secure has no fingerprint to find the link by: no link is made there.
     void linkForScript(deposit, script.name).catch((): ShareFailure => 'busy').then((made) => {
-      if (typeof made !== 'string') countUse('scripts.linkMade')
       if (live) setAnswer(typeof made === 'string' ? { file: deposit, failure: made } : { file: deposit, link: made })
     })
     return () => {

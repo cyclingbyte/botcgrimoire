@@ -6,7 +6,7 @@ import { editionAuthor, editions, gameText, scriptAuthor } from '../../content'
 import { editionArt } from '../../content/generated/art'
 import type { SeatId } from '../../engine'
 import type { GameId, SavedGame } from '../../store'
-import { boardOf, countUse, useStore } from '../../store'
+import { boardOf, useStore } from '../../store'
 import { moveHostedTown } from '../../store/town'
 import { artIds, listed, scriptCharacterCount } from '../../store/scriptSheet'
 import { useBackStep } from '../../ui/back'
@@ -91,7 +91,6 @@ const NewGame = ({ preset, again }: { readonly preset?: Script; readonly again?:
       const draw = fillBag(bag, listed(script, locale), Math.random, [], chosenTokens(shows))
       const id = await store.create(script, { payloads: [...seats, ...looseEvents(bag)], ...(draw ? { draw } : {}) })
       if (again) {
-        countUse('setup.playAgain', id)
         // A town shared from the last game goes on to this one: same code, same link, same seats.
         moveHostedTown(again.from, id)
       }

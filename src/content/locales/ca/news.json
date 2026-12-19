@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "L'app ja no envia estadístiques d’ús, i Configuració ja no té l'interruptor per fer-ho.",
   "2026-12-18.better.scriptHandoff": "Un guió que torna des del vostre altre telèfon o tauleta ara pot substituir el desat amb el mateix nom, i l'editor de guions també té Comparteix.",
   "2026-12-17.new.firstNightSetup": "Després de repartir, la finestra Preparació mostra les coartades del dimoni i els recordatoris de la primera nit: toca'n un i després el lloc on va.",
   "2026-12-17.new.bagShuffle": "Omple la bossa també té un botó per triar a l’atzar: tria els personatges de la bossa com Mescla al full de nova partida.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "A l’ordre de nit, toca un nom per localitzar el seient. Amb el ratolí, passa per sobre d’un personatge per ressaltar-ne els jugadors.",
   "2026-12-12.better.voter": "El recompte mostra a qui toca votar. La doble fletxa permet acabar la votació abans d’hora.",
   "2026-12-12.fix.backup": "En importar una còpia es conserven els canvis fets en una altra finestra. Un nom de jugador malmès ja no bloqueja l’historial.",
-  "2026-12-12.fix.usageTabs": "Si heu desactivat l’enviament d’estadístiques, canviar un ajust en una altra pestanya ja no el reactiva.",
   "2026-12-12.better.scriptDraft": "Podeu desar el guió sense cap personatge.",
   "2026-12-12.better.drawBag": "Els jugadors poden sacsejar el telèfon per barrejar les fitxes i tocar-ne una o treure-la de la bossa.",
   "2026-12-12.better.nominations": "Una mà indica qui ha nominat i una silueta, qui ha rebut la nominació. En horitzontal, la barra de votació passa sota les fitxes si falta espai.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "El poble apareix a l’inici. Al mòbil, els guions i l’editor aprofiten tota l’amplada de la pantalla.",
   "2026-12-09.new.tour": "A la primera partida, una visita breu mostra els gestos amagats del tauler.",
   "2026-12-08.new.arrangeMenu": "Reorganitza els seients: tocar un seient n’obre el menú, per a intercanviar el personatge amb un altre jugador, canviar-ne el nom o eliminar-lo.",
-  "2026-12-08.new.usageCounts": "L'aplicació ara envia estadístiques d'ús anònimes per millorar-la, mai noms, notes ni res que escriguis. Un interruptor a Configuració les desactiva.",
   "2026-12-06.new.shareTown": "Comparteix el poble: els jugadors segueixen la partida al seu mòbil amb un codi o un codi QR. Cadascú ocupa un seient i només veu la seva fitxa.",
   "2026-12-06.new.joinTown": "Uneix-te a un poble des d'Inici: escriu el codi que mostra la pantalla del Narrador.",
   "2026-12-06.new.playerEye": "Al mòbil d'un jugador, l'ull obre una targeta en blanc per mostrar un personatge o unes paraules al Narrador.",

@@ -2,17 +2,13 @@ import type { Settings } from './settings'
 import { askPersistence, done, openDb, opened, request } from './database'
 
 export const SETTINGS_KEY = 'settings'
-// The usage counts waiting to be sent and what counts a game once (usageDays.ts): one small
-// record, read and rewritten whole a few times a session, so it is a key here too.
-const USAGE_KEY = 'usage'
-
 export const getSettings = async (): Promise<Partial<Settings> | undefined> => {
   const db = await openDb()
   return request(db.transaction('settings').objectStore('settings').get(SETTINGS_KEY))
 }
 
 // A tab can hold old preferences for hours. Merge only the fields it changed, while
-// holding the write transaction, so it cannot undo another tab's opt-out.
+// holding the write transaction, so it cannot undo another tab's change.
 export const putSettings = async (patch: Partial<Settings>, guard?: { ifLocale: Settings['locale'] | undefined }): Promise<void> => {
   const db = await openDb()
   const tx = db.transaction('settings', 'readwrite')
@@ -25,37 +21,9 @@ export const putSettings = async (patch: Partial<Settings>, guard?: { ifLocale: 
     // A previous scene must never take precedence over a new theme on reload.
     if (patch.boardColour) delete next.boardScene
     store.put(next, SETTINGS_KEY)
-    if (patch.usage === false) store.delete(USAGE_KEY)
     tx.commit()
   }
   await done(tx)
-}
-
-// Reads the usage record and writes what `change` makes of it in one transaction, so two windows
-// flushing at once both land and a bundle is taken out only once. Returning the same value writes
-// nothing, and returning undefined deletes the record. The write goes out from the read's callback
-// and commits there, so a page being put away needs to last only for the read.
-//
-// The saved switch is read in the same transaction: another window may have turned the counts
-// off since this one loaded its settings, and from then on nothing is kept or handed out here
-// either, whatever this window still believes.
-export const updateUsage = async <T>(change: (stored: unknown) => T | undefined): Promise<T | undefined> => {
-  const db = await openDb()
-  const tx = db.transaction('settings', 'readwrite')
-  const store = tx.objectStore('settings')
-  let next: T | undefined
-  const saved = store.get(SETTINGS_KEY)
-  const req = store.get(USAGE_KEY)
-  req.onsuccess = () => {
-    const stored: unknown = req.result
-    const off = (saved.result as Partial<Settings> | undefined)?.usage === false
-    next = off ? undefined : change(stored)
-    if (next === undefined) store.delete(USAGE_KEY)
-    else if (next !== stored) store.put(next, USAGE_KEY)
-    tx.commit()
-  }
-  await done(tx)
-  return next
 }
 
 // What each scripts-screen editor has written and not yet saved, kept as it changes so a reload,

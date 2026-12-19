@@ -1,6 +1,7 @@
 // The IndexedDB database: one database, two object stores, `games` keyed by id and `settings`
-// with the preferences, the saved lists, the editors' drafts and the usage counts under their own keys (docs/store.md). Each game is written whole; a log is a few kilobytes
-// and partial writes would be machinery for its own sake.
+// with the preferences, the saved lists and the editors' drafts under their own keys
+// (docs/store.md). Each game is written whole; a log is a few kilobytes and partial writes would
+// be machinery for its own sake.
 //
 // The game, settings and list writes each commit their transaction by hand, right after its last
 // request. Left to itself a transaction commits only after the page has heard that its last

@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Az app már nem küld használati statisztikát, és a Beállításokban nincs hozzá kapcsoló.",
   "2026-12-18.better.scriptHandoff": "A másik telefonodról vagy táblagépedről visszaküldött szkript most lecserélheti az azonos nevű mentettet, és a szkriptszerkesztőben is van Megosztás.",
   "2026-12-17.new.firstNightSetup": "Osztás után az Előkészítés ablak megmutatja a démon blöffjeit és az első éjszaka emlékeztetőit: koppints az egyikre, majd a helyre, ahová kerül.",
   "2026-12-17.new.bagShuffle": "A Zsák megtöltése ablakban is van véletlen gomb: úgy választja ki a zsák karaktereit, mint a Véletlen az új játék lapján.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Az éjszakai sorrendben koppints egy névre a játékos helyének megkereséséhez. Az egérrel egy szerepre mutatva láthatod a játékosait.",
   "2026-12-12.better.voter": "A számláló mellett láthatod, ki szavaz éppen. A dupla nyíllal korábban lezárhatod a szavazást.",
   "2026-12-12.fix.backup": "Biztonsági mentés importálásakor megmaradnak a másik ablakban végzett módosítások. Sérült játékosnév esetén is megnyílnak az előzmények.",
-  "2026-12-12.fix.usageTabs": "Ha kikapcsolod a statisztikák küldését, másik lapon végzett beállítás sem kapcsolja vissza.",
   "2026-12-12.better.scriptDraft": "A szkriptet karakterek nélkül is mentheted.",
   "2026-12-12.better.drawBag": "A játékosok a telefon megrázásával megkeverhetik a jelölőket, majd egyre koppintva vagy kihúzva választhatnak.",
   "2026-12-12.better.nominations": "A mutató kéz jelzi, ki gyanúsított, az alak pedig azt, kit gyanúsítottak. Fekvő nézetben a szavazósáv a jelzők alá kerül, ha középen kevés a hely.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "A kezdőképernyőn megjelenik a falu. Telefonon a szkriptek és a szkriptszerkesztő a képernyő teljes szélességét kitöltik.",
   "2026-12-09.new.tour": "Az első játékban egy rövid bemutató megmutatja a tábla rejtett mozdulatait.",
   "2026-12-08.new.arrangeMenu": "Helyek elrendezése: egy helyre koppintva megnyílik a menüje, ahol karaktert cserélhetsz egy másik játékossal, átnevezheted vagy eltávolíthatod a helyet.",
-  "2026-12-08.new.usageCounts": "Az alkalmazás mostantól névtelen használati statisztikát küld a fejlesztéséhez, de soha nem küld neveket, jegyzeteket vagy beírt szöveget. A Beállításokban kikapcsolhatod.",
   "2026-12-06.new.shareTown": "Falu megosztása: a játékosok a saját telefonjukon követik a játékot egy kóddal vagy QR-kóddal. Mindenki egy helyet foglal, és csak a saját lapkáját látja.",
   "2026-12-06.new.joinTown": "Csatlakozás egy faluhoz a kezdőlapról: írd be a kódot, amit a Mesélő képernyője mutat.",
   "2026-12-06.new.playerEye": "A játékos telefonján a szem egy üres lapot nyit, amivel egy karaktert vagy pár szót mutathat a Mesélőnek.",

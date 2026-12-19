@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "Sovellus ei enää lähetä käyttötilastoja, eikä Asetuksissa ole enää niiden kytkintä.",
   "2026-12-18.better.scriptHandoff": "Toiselta puhelimelta tai tabletilta palaava kässäri voi nyt korvata samannimisen tallennetun, ja kässärieditorissa on myös Jaa.",
   "2026-12-17.new.firstNightSetup": "Jaon jälkeen Valmistelu-ikkuna näyttää Demonin bluffit ja ensimmäisen yön muistutukset: napauta yhtä ja sitten paikkaa, jolle se kuuluu.",
   "2026-12-17.new.bagShuffle": "Täytä pussi -näkymässä on nyt myös arvontapainike: se arpoo pussin hahmot kuten Arvo uuden pelin näkymässä.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Etsi pelaajan paikka napauttamalla nimeä yöjärjestyksessä. Vie hiiri hahmon päälle, niin sen pelaajat korostuvat.",
   "2026-12-12.better.voter": "Äänimäärän vieressä näkyy äänestysvuorossa oleva pelaaja. Kaksoisnuoli päättää äänestyksen etuajassa.",
   "2026-12-12.fix.backup": "Varmuuskopion tuonti säilyttää toisessa ikkunassa tehdyt muutokset. Vioittunut pelaajan nimi ei enää estä historian avaamista.",
-  "2026-12-12.fix.usageTabs": "Kun poistat käyttötilastojen lähetyksen käytöstä, asetuksen muuttaminen toisella välilehdellä ei enää käynnistä sitä uudelleen.",
   "2026-12-12.better.scriptDraft": "Voit tallentaa kässärin ilman hahmoja.",
   "2026-12-12.better.drawBag": "Pelaajat voivat sekoittaa merkit ravistamalla puhelinta ja napauttaa merkkiä tai vetää sen pussista.",
   "2026-12-12.better.nominations": "Käsi osoittaa nimittäjän ja siluetti nimitetyn pelaajan. Vaakatilassa äänestyspalkki siirtyy pelaajien alle, jos keskellä ei ole tilaa.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Aloitusnäytöllä näkyy kylä. Puhelimessa kässärit ja kässärien muokkausnäkymä käyttävät koko näytön leveyttä.",
   "2026-12-09.new.tour": "Ensimmäisessä pelissä lyhyt esittely näyttää pelilaudan piilotetut eleet.",
   "2026-12-08.new.arrangeMenu": "Järjestä paikat: paikan napautus avaa sen valikon, josta voi vaihtaa hahmot toisen pelaajan kanssa, nimetä paikan uudelleen tai poistaa sen.",
-  "2026-12-08.new.usageCounts": "Sovellus lähettää nyt nimettömiä käyttötilastoja kehittämisen tueksi, mutta ei koskaan nimiä, merkintöjä eikä kirjoitettua tekstiä. Asetuksissa sen voi kytkeä pois päältä.",
   "2026-12-06.new.shareTown": "Jaa kylä: pelaajat seuraavat peliä omalla puhelimellaan koodilla tai QR-koodilla. Jokainen valitsee paikan ja näkee vain oman merkkinsä.",
   "2026-12-06.new.joinTown": "Liity kylään alkunäkymästä: kirjoita koodi, jonka Tarinankertojan näyttö näyttää.",
   "2026-12-06.new.playerEye": "Pelaajan puhelimessa silmä avaa tyhjän kortin, jolla voi näyttää Tarinankertojalle hahmon tai muutaman sanan.",

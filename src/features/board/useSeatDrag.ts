@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef } from 'react'
 import type { ViewInstance } from 'react-native'
 
 import type { SeatId } from '../../engine'
-import { countInGame } from '../../store'
 import { domElement } from '../../ui/focus'
 import { useReducedMotion } from '../../ui/motion'
 import { reminderSize } from '../../ui/reminderStack'
@@ -117,7 +116,6 @@ export const useSeatDrag = (
     bandRect.current = domElement(bandView.current)?.getBoundingClientRect()
   }, grab => {
     closeMenu()
-    countInGame('board.longPress')
     onAddReminder?.(grab.seat)
   })
   useEffect(() => { if (!lifted) bandRect.current = undefined }, [lifted])

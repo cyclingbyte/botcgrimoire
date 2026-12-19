@@ -2,7 +2,6 @@ import { memo, useMemo, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import type { CharacterId, Translate } from '../../content'
 import type { Grimoire } from '../../engine'
-import { countInGame } from '../../store'
 import { useBoardInteraction } from '../../ui/BoardInteraction'
 import { Button, IconButton } from '../../ui/Button'
 import { Drawer, useOnOpen } from '../../ui/Drawer'
@@ -23,7 +22,6 @@ const useShowBluffs = () => {
   const words = useCardWords()
   return (ids: readonly CharacterId[]) => {
     if (ids.length === 0) return
-    countInGame('board.card')
     interaction.showCard({ words: words('notInPlay'), characters: ids.map((c) => ({ id: c, name: e.name(c) })) })
   }
 }

@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "La app ya no envía estadísticas de uso y Ajustes ya no tiene el interruptor para enviarlas.",
   "2026-12-18.better.scriptHandoff": "Un guion que vuelve desde tu otro móvil o tableta ya puede sustituir al guardado con el mismo nombre, y el editor de guiones también tiene Compartir.",
   "2026-12-17.new.firstNightSetup": "Tras el reparto, la ventana Preparación muestra los faroles del Demonio y los recordatorios de la primera noche: toca uno y luego el sitio donde va.",
   "2026-12-17.new.bagShuffle": "Llenar la bolsa también tiene un botón al azar: elige los personajes de la bolsa como Al azar en la hoja de nueva partida.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "En el orden de noche, toca un nombre para localizar su asiento. Pasa el ratón sobre un personaje para destacar a sus jugadores.",
   "2026-12-12.better.voter": "El recuento muestra a quién le toca votar. La flecha doble permite terminar la votación antes de tiempo.",
   "2026-12-12.fix.backup": "Al importar una copia se conservan los cambios de otras ventanas. Un nombre de jugador dañado ya no bloquea el historial.",
-  "2026-12-12.fix.usageTabs": "Si desactivas el envío de estadísticas, cambiar un ajuste en otra pestaña ya no lo reactiva.",
   "2026-12-12.better.scriptDraft": "Puedes guardar el guion sin personajes.",
   "2026-12-12.better.drawBag": "Los jugadores pueden agitar el móvil para mezclar las fichas y luego tocar una o sacarla de la bolsa.",
   "2026-12-12.better.nominations": "Una mano señala quién nominó y una silueta, a quién. En horizontal, la barra de votación pasa debajo de las fichas si falta espacio.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "El pueblo aparece en la pantalla de inicio. En el móvil, los guiones y su editor ocupan todo el ancho de la pantalla.",
   "2026-12-09.new.tour": "En tu primera partida, un breve recorrido señala los gestos ocultos del tablero.",
   "2026-12-08.new.arrangeMenu": "Organizar los asientos: tocar un asiento abre su menú, para intercambiar el personaje con otro jugador, renombrar el asiento o quitarlo.",
-  "2026-12-08.new.usageCounts": "La app ahora envía estadísticas de uso anónimas para mejorarla, nunca nombres, notas ni nada que escribas. Un interruptor en Ajustes las desactiva.",
   "2026-12-06.new.shareTown": "Compartir el pueblo: los jugadores siguen la partida en su propio móvil con un código o un código QR. Cada uno ocupa un asiento y solo ve su propia ficha.",
   "2026-12-06.new.joinTown": "Unirse a un pueblo desde Inicio: escribe el código que muestra la pantalla del Narrador.",
   "2026-12-06.new.playerEye": "En el móvil de un jugador, el ojo abre una tarjeta en blanco para mostrar un personaje o unas palabras al Narrador.",

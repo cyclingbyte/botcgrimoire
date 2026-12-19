@@ -5,7 +5,6 @@ import { isLocaleLoaded, loadLocale, t as translate } from '../content'
 import { putSettings } from './db'
 import type { Settings } from './settings'
 import { defaultSettings } from './settings'
-import { countUse } from './usage'
 
 export const usePreferences = (page?: Locale) => {
   const [settings, setSettingsState] = useState<Settings>(() => defaultSettings(page))
@@ -18,8 +17,6 @@ export const usePreferences = (page?: Locale) => {
   }, [])
 
   const setSettings = useCallback((patch: Partial<Settings>) => {
-    if (patch.locale) countUse('settings.language')
-    if (patch.boardColour) countUse('settings.colour')
     const commit = (loadedChunk: boolean) => {
       setSettingsState(current => ({ ...current, ...patch }))
       void putSettings(patch).catch(() => {})

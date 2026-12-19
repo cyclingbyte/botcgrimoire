@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { BoardColour, Locale, Translate } from '../../content'
 import type { Grimoire, SeatId } from '../../engine'
 import type { GameId } from '../../store'
-import { canUndo, countUse, useStore } from '../../store'
+import { canUndo, useStore } from '../../store'
 import type { Chapter } from '../../store/chronicle'
 import { chronicleOf, hasRecordedHistory } from '../../store/chronicle'
 import { homePath } from '../../ui/homePath'
@@ -65,9 +65,6 @@ export const useBoard = (raw: string, replayFrom: boolean | 'history' = false, w
     setPlaying(id)
     return () => setPlaying(undefined)
   }, [id, open, focused, lookingBack, setPlaying])
-
-  // A board opened on its game is a game played; a replay is a game looked back on.
-  useEffect(() => { if (open) countUse(replay ? 'history.replay' : 'game.play', id) }, [open, replay, id])
 
   const lookAt = store.lookAt
   // The router applies a params change only after the next commit, so leaving a replay clears

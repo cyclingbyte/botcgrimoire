@@ -71,9 +71,6 @@
   "feedbackSubject": "Palaute BotC Grimoiresta",
   "feedbackInstalled": "asennettu sovellus",
   "version": "Versio {version}",
-  "usageCounts": "Käyttötilastot",
-  "usageSwitch": "Lähetä käyttötilastoja",
-  "usageBody": "Nämä nimettömät käyttötilastot auttavat parantamaan sovellusta. Henkilötietoja ei kerätä: ei nimiä eikä merkintöjä.",
   "notFoundTitle": "Sivua ei löytynyt",
   "notFound": "Tässä osoitteessa ei ole mitään. Pelisi ja kässärisi löytyvät alkunäkymästä."
 }

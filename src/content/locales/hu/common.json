@@ -71,9 +71,6 @@
   "feedbackSubject": "Visszajelzés a BotC Grimoire-ról",
   "feedbackInstalled": "telepített app",
   "version": "Verzió: {version}",
-  "usageCounts": "Használati statisztika",
-  "usageSwitch": "Statisztika küldése",
-  "usageBody": "Ez a névtelen használati statisztika segít jobbá tenni az appot. Személyes adatot nem gyűjt: sem neveket, sem jegyzeteket.",
   "notFoundTitle": "Az oldal nem található",
   "notFound": "Ezen a címen nincs semmi. A játékaidat és szkriptjeidet a kezdőlapon találod."
 }

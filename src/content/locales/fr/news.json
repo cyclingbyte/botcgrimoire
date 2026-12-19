@@ -1,4 +1,5 @@
 {
+  "2026-12-19.better.noUsageCounts": "L'application n'envoie plus de statistiques d'usage, et les Réglages n'ont plus d'interrupteur pour cela.",
   "2026-12-18.better.scriptHandoff": "Un script renvoyé depuis votre autre téléphone ou tablette peut maintenant remplacer celui enregistré sous le même nom, et l'éditeur de script a aussi Partager.",
   "2026-12-17.new.firstNightSetup": "Après la distribution, la fenêtre Préparation montre les bluffs du Démon et les rappels de la première nuit : touchez-en un, puis la place où il va.",
   "2026-12-17.new.bagShuffle": "Remplir le sac a aussi un bouton pour tirer au hasard : il choisit les rôles du sac comme Au hasard sur la fiche de nouvelle partie.",
@@ -20,7 +21,6 @@
   "2026-12-12.new.findSeat": "Dans l’ordre de nuit, touchez un nom pour repérer sa place. À la souris, survolez un rôle pour voir les joueurs concernés.",
   "2026-12-12.better.voter": "Le nom du joueur qui vote apparaît au-dessus du compte. La double flèche permet de terminer le vote plus tôt.",
   "2026-12-12.fix.backup": "L’import d’une sauvegarde préserve les changements faits dans une autre fenêtre. Un nom de joueur endommagé ne bloque plus l’historique.",
-  "2026-12-12.fix.usageTabs": "Si vous avez désactivé l’envoi de statistiques, modifier un réglage dans un autre onglet ne le réactive plus.",
   "2026-12-12.better.scriptDraft": "Vous pouvez enregistrer un script sans aucun rôle.",
   "2026-12-12.better.drawBag": "Les joueurs peuvent secouer le téléphone pour mélanger les jetons, puis en toucher un ou le sortir du sac pour découvrir leur rôle.",
   "2026-12-12.better.nominations": "La main indique qui a nominé, le repère indique qui a été nominé. En mode paysage, la barre de vote passe sous les jetons si la place manque.",
@@ -29,7 +29,6 @@
   "2026-12-12.better.village": "Le village apparaît sur l’écran d’accueil. Sur téléphone, les scripts et leur éditeur occupent toute la largeur de l’écran.",
   "2026-12-09.new.tour": "À la première partie, une courte visite montre les gestes cachés du plateau.",
   "2026-12-08.new.arrangeMenu": "Disposer les places : toucher une place ouvre son menu, pour échanger les rôles avec un autre joueur, renommer la place ou la retirer.",
-  "2026-12-08.new.usageCounts": "L'appli envoie désormais des statistiques d'usage anonymes pour s'améliorer, jamais de noms, de notes ni de texte saisi. Un interrupteur dans Réglages permet de les couper.",
   "2026-12-06.new.shareTown": "Partager le village : les joueurs suivent la partie sur leur téléphone avec un code ou un QR code. Chacun prend une place et ne voit que son propre jeton.",
   "2026-12-06.new.joinTown": "Rejoindre un village depuis l'accueil : tapez le code affiché sur l'écran du Conteur.",
   "2026-12-06.new.playerEye": "Sur le téléphone d'un joueur, l'œil ouvre une carte vierge, pour montrer un personnage ou quelques mots au Conteur.",

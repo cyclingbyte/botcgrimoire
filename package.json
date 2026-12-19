@@ -8,7 +8,7 @@
     "build": "expo export --platform web && node tools/build-pwa.mjs",
     "test:pwa": "node --test tools/pwa.test.mjs",
     "test:browser": "playwright test",
-    "test:webkit": "playwright test --browser=webkit history.spec.mjs undo.spec.mjs two-windows.spec.mjs usage.spec.mjs",
+    "test:webkit": "playwright test --browser=webkit history.spec.mjs undo.spec.mjs two-windows.spec.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "lint": "eslint .",
     "test": "vitest run",

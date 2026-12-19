@@ -13,7 +13,7 @@ import type { Script, Translate } from '../../content'
 import { asCharacterId, gameText, scriptName, seatName } from '../../content'
 import type { EventId, Payload, SeatId } from '../../engine'
 import { isBoardEdit, reduce } from '../../engine'
-import { countUse, inLocale, useStore } from '../../store'
+import { inLocale, useStore } from '../../store'
 import type { TownConnection, TownStatus } from '../../store/town'
 import { connectTown, deviceKey, readHeldSeat, readTownGrimoire, writeHeldSeat, writeTownGrimoire } from '../../store/town'
 import type { ViewerMessage } from '../../store/townProtocol'
@@ -76,7 +76,6 @@ const useFollowTown = (code: string) => {
   const connection = useRef<TownConnection | undefined>(undefined)
 
   useEffect(() => {
-    countUse('town.follow')
     const key = deviceKey()
     const hello = (): ViewerMessage[] => {
       const seat = wanted.current
@@ -133,13 +132,11 @@ const useFollowTown = (code: string) => {
 
   // The name goes with the first claim alone: it is the player's to give once, as they sit.
   const claim = useCallback((to: SeatId, name?: string) => {
-    countUse('town.seat')
     wanted.current = to
     setTaken(undefined)
     connection.current?.send({ t: 'claim', seat: to, key: deviceKey(), ...(name ? { name } : {}) })
   }, [])
   const watch = useCallback(() => {
-    countUse('town.watch')
     wanted.current = null
     setDecided(true)
     writeHeldSeat(code, null)
@@ -287,7 +284,7 @@ const FollowTown = ({ code }: { readonly code: string }) => {
 // town's corner, inside the board that holds the card. Showing sends nothing.
 const ShowButton = ({ label }: { readonly label: string }) => {
   const { showCard } = useBoardInteraction()
-  return <div data-tour="show"><EdgeButton icon="show" label={label} onPress={() => { countUse('town.showCard'); showCard({ words: '', characters: [] }) }} /></div>
+  return <div data-tour="show"><EdgeButton icon="show" label={label} onPress={() => showCard({ words: '', characters: [] })} /></div>
 }
 
 // A clock in a view is a reading at the moment it was made: one still running starts from then.
